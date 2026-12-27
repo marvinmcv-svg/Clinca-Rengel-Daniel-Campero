@@ -39,7 +39,7 @@ function strips() {
 /** Treatment panels: each one slides over the last, which steps back. */
 function stack() {
   gsap.matchMedia().add('(min-width:901px) and (min-height:600px)', () => {
-    const c = $$('.sk'); c.slice(0, -1).forEach((el, i) => gsap.to(el.firstElementChild, { scale: .92, filter: 'brightness(.68)', ease: 'none', scrollTrigger: { trigger: c[i + 1], start: 'top bottom', end: 'top top', scrub: true } }));
+    const c = $$('.sk'); c.slice(0, -1).forEach((el, i) => gsap.fromTo(el.firstElementChild, { scale: 1, filter: 'brightness(1)' }, { scale: .92, filter: 'brightness(.6)', ease: 'none', scrollTrigger: { trigger: c[i + 1], start: 'top bottom', end: 'top top', scrub: true } }));
   });
 }
 /** Steps: one line is drawn through them and each lights up as it is reached. */
