@@ -1,6 +1,7 @@
 # Clínica Rengel, odontología
 
-- `web/`: el sitio completo (inicio, tratamientos, casos, equipo, contacto).
+- `web/`: el sitio completo en español, y en inglés dentro de `web/en/`: inicio, 10 tratamientos, 7 casos, equipo, primera visita y contacto.
+- `films/`: los videos animados de la marca y de los servicios, hechos en código, con su música.
 - `site/`: los seis conceptos de la primera ronda. El sitio nace del concepto 1.
 
 ## Ver y editar
@@ -9,15 +10,31 @@
 python3 -m http.server 8080 --directory web
 ```
 
-Los textos y las páginas están en `tools/build_web.py`. Después de editar:
+Los textos en los dos idiomas están en `tools/content.py` (tratamientos, casos, preguntas, primera visita) y las páginas en `tools/build_web.py`. Cada texto se escribe `T('español', 'english')`. No edites los HTML de `web/` a mano. Después de editar:
 
 ```bash
 python3 tools/build_web.py
 ```
 
-- Teléfono, dirección y tratamientos del formulario: `web/js/site.js`. El teléfono y la dirección también están en `tools/build_web.py`.
-- Para sumar a un doctor: agrega su foto en `web/img/`, su sección en `TEAM` y su tarjeta en `HOME`.
+- Teléfono, dirección, tratamientos del formulario y respuestas de la recepción: `web/js/site.js`. El teléfono y la dirección también están en `tools/build_web.py`.
+- Para sumar a un doctor: agrega su foto en `web/img/` y su sección en la parte `team` de `tools/build_web.py`.
+- Para sumar un caso: sus fotos en `web/img/` y una entrada en `cases` de `tools/content.py`. La página se crea sola.
+- Animación con el scroll: `web/js/motion.js`.
 - Estilos: `web/css/site.css`. Escenas 3D: `web/js/tooth.js` y `web/js/implant.js`. Modelos: `tools/make_geometry.py`.
+
+## Videos
+
+Se ven en el navegador abriendo `films/` desde un servidor local: `films/?f=marca`, `&v=1` para vertical, `films/?f=servicios&s=implantes`, y `&l=en` para inglés. Para exportar uno (necesita Node con Playwright, ffmpeg y Python con numpy y scipy):
+
+```bash
+node films/render.mjs "servicios&s=implantes" implantes.mp4
+```
+
+Copias livianas y portadas para el sitio:
+
+```bash
+films/web.sh carpeta-con-mp4 web/video/films
+```
 
 ## Publicar en Cloudflare
 

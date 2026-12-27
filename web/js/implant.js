@@ -1,5 +1,6 @@
 // Treatments: an implant, its abutment and its crown, drawn in code. They close together as the page scrolls.
 import { calm } from './site.js';
+import './motion.js';
 import { THREE, stage, geo, ceramic, metal, view } from './stage.js';
 import C from './geo/crown.js';
 const canvas = document.querySelector('.intro canvas');

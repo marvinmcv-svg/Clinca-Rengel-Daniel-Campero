@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>films</title>
+<style>@font-face{font-family:"Albert Sans";src:url(/web/fonts/albert-sans.woff2) format("woff2");font-weight:100 900}body{margin:0;background:#222;font-family:"Albert Sans"}</style>
+<script type="importmap">{"imports":{"three":"/web/js/vendor/three.module.min.js"}}</script>
+<script type="module">
+import { player } from './engine.js';
+const Q = new URLSearchParams(location.search);
+await Promise.all([300, 500, 700, 800].map(w => document.fonts.load(`${w} 40px "Albert Sans"`)));
+const film = await (await import(`./${Q.get('f')}.js`)).default(Q.has('v')); window.film = film; const pl = player(film);
+window.info = { W: film.W, H: film.H, dur: film.dur, cues: film.cues, music: film.music };
+window.render = async (a, b, url, max) => { let subs = 0; for (let i = a; i < b; i++) { const { px, n } = pl.frame(i, max); subs += n; await fetch(url, { method: 'POST', body: px }); } return subs / (b - a); };
+window.still = async (t, max = 1) => { if (max > 1) { const { px } = pl.frame(Math.round(t * 60), max); pl.cv.getContext('2d').putImageData(new ImageData(px, film.W, film.H), 0, 0); } else pl.one(t); return pl.cv.toDataURL('image/jpeg', .9); };
+window.ready = true;
+</script>

@@ -1,5 +1,6 @@
 // Home: the restored tooth comes apart and is rebuilt as the visitor scrolls.
 import { calm } from './site.js';
+import './motion.js';
 import { THREE, stage, geo, ceramic, metal, view } from './stage.js';
 import R from './geo/root.js';
 import P from './geo/post.js';

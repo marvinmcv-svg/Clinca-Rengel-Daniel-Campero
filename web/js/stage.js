@@ -33,8 +33,10 @@ export function stage(canvas, { fov = 30, z = 9, boxes = SOFT, ambient, exposure
   const ro = new ResizeObserver(size); ro.observe(canvas.parentElement);
   new IntersectionObserver(e => { st.visible = e[0].isIntersecting; }, { rootMargin: '80px' }).observe(canvas);
   addEventListener('pointermove', e => { st.pointer.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); }, { passive: true });
-  let last = 0;
-  const loop = now => { requestAnimationFrame(loop); if (!st.visible || document.hidden) { last = now; return; } const dt = Math.min(.05, (now - last) / 1000); last = now; if (!calm) { st.t += dt; st.eased.lerp(st.pointer, 1 - Math.exp(-dt * 4)); } st.frame?.(st.t, dt, st); renderer.render(scene, camera); };
+  // On a slow graphics chip: fewer pixels first, then draw only while the visitor scrolls or moves.
+  let last = 0, cost = 0, n = 0, busy = performance.now() + 2600, lazy = calm; const wake = () => { busy = performance.now() + 1500; };
+  for (const e of ['scroll', 'pointermove', 'resize', 'touchmove']) addEventListener(e, wake, { passive: true });
+  const loop = now => { requestAnimationFrame(loop); if (!st.visible || document.hidden) { last = now; return; } if (lazy && now > busy) { last = now; return; } const gap = now - last; if (gap < 1000) { cost += gap; if (++n === 24) { if (cost / n > 30) { if (maxDpr > 1) { maxDpr = 1; size(); } else lazy = true; } cost = n = 0; } } const dt = Math.min(.05, (now - last) / 1000); last = now; if (!calm) { st.t += dt; st.eased.lerp(st.pointer, 1 - Math.exp(-dt * 4)); } st.frame?.(st.t, dt, st); renderer.render(scene, camera); };
   st.start = () => { size(); st.onsize?.(st); requestAnimationFrame(loop); canvas.classList.add('ready'); };
   return st;
 }
