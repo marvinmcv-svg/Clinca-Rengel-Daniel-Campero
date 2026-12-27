@@ -39,6 +39,7 @@ def root(x, y, z, a, b, bend, r0, r1, flat=1.25):
     t = np.clip((y - a[1]) / (b[1] - a[1]), 0, 1)
     cx = a[0] + (b[0]-a[0])*t + bend*np.sin(np.pi*t); cz = a[2] + (b[2]-a[2])*t
     r = r0 + (r1-r0)*t**1.15
+    r = r * np.sqrt(np.clip(1 - (np.clip(t-.80, 0, 1)/.20)**2, 0, 1))        # rounded apex
     d = np.sqrt((x-cx)**2 + ((z-cz)/flat)**2) - r
     return smax(d, smax(y - a[1], b[1] - y, .12), .1)
 

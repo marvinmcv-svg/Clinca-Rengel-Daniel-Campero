@@ -1,15 +1,32 @@
-# Clínica Rengel, odontología: seis conceptos de sitio web
+# Clínica Rengel, odontología
 
-Seis páginas de inicio funcionales para comparar y elegir una. Sitio estático, sin compilación.
+- `web/`: el sitio completo (inicio, tratamientos, casos, equipo, contacto).
+- `site/`: los seis conceptos de la primera ronda. El sitio nace del concepto 1.
+
+## Ver y editar
 
 ```bash
-python3 -m http.server 8080 --directory site
+python3 -m http.server 8080 --directory web
 ```
 
-- `site/index.html`: comparador. Cada concepto vive en su carpeta numerada.
-- `site/shared/core.js`: datos de la clínica, reserva por WhatsApp, recepción virtual, antes y después, video y scroll (GSAP, Lenis).
-- `site/shared/stage.js`: escena de Three.js. Sin WebGL o con movimiento reducido, las páginas usan una versión estática.
-- `tools/make_geometry.py`: genera los modelos 3D (dientes, perno, corona, letras).
+Los textos y las páginas están en `tools/build_web.py`. Después de editar:
 
-La recepción virtual de los conceptos responde con un guion. En el sitio final se conecta a un modelo de IA en `reply`.
-Antes de publicar, confirma por escrito el consentimiento de los pacientes que aparecen en fotos y videos.
+```bash
+python3 tools/build_web.py
+```
+
+- Teléfono, dirección y tratamientos del formulario: `web/js/site.js`. El teléfono y la dirección también están en `tools/build_web.py`.
+- Para sumar a un doctor: agrega su foto en `web/img/`, su sección en `TEAM` y su tarjeta en `HOME`.
+- Estilos: `web/css/site.css`. Escenas 3D: `web/js/tooth.js` y `web/js/implant.js`. Modelos: `tools/make_geometry.py`.
+
+## Publicar en Cloudflare
+
+`wrangler.jsonc` ya apunta a `web/`.
+
+```bash
+npx wrangler deploy
+```
+
+## Recepción virtual
+
+Responde con un guion escrito a partir de datos publicados por la clínica. Para conectar un modelo de IA más adelante, reemplaza la última respuesta de `reply` en `web/js/site.js` por una llamada a una función de servidor que guarde la clave. La clave nunca va en el navegador.

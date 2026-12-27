@@ -1,0 +1,6 @@
+{
+  // Static site on Cloudflare Workers. Deploy with: npx wrangler deploy
+  "name": "clinica-rengel",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./web", "not_found_handling": "404-page" }
+}
