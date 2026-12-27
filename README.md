@@ -3,6 +3,7 @@
 - `web/`: el sitio completo en español, y en inglés dentro de `web/en/`: inicio, 10 tratamientos, 7 casos, equipo, primera visita y contacto.
 - `films/`: los videos animados de la marca y de los servicios, hechos en código, con su música.
 - `site/`: los seis conceptos de la primera ronda. El sitio nace del concepto 1.
+- `mockups/`: diez portadas nuevas y su galería, publicadas aparte en https://clinica-rengel-mockups.marvinmcv.workers.dev. Se arman con `python3 tools/build_mockups.py` y se publican con `npx wrangler deploy` desde `mockups/`.
 
 ## Ver y editar
 

@@ -1,0 +1,7 @@
+{
+  // The ten homepage designs, on their own Worker. Build with: python3 tools/build_mockups.py
+  "name": "clinica-rengel-mockups",
+  "main": "../worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/films/*"] }
+}
