@@ -18,7 +18,7 @@ function headlines() {
 }
 /** Quotes: words take their full colour as they are read. */
 function words() {
-  $$('[data-words]').forEach(el => SplitText.create(el, { type: 'words', autoSplit: true, onSplit: s => gsap.from(s.words, { opacity: .22, stagger: .1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 48%', scrub: true } }) }));
+  $$('[data-words]').forEach(el => SplitText.create(el, { type: 'words', aria: 'none', autoSplit: true, onSplit: s => gsap.from(s.words, { opacity: .5, stagger: .1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 48%', scrub: true } }) }));
 }
 /** The clinic film opens from a rounded window to the full width of the screen. */
 function reel() {
@@ -89,7 +89,7 @@ function closing() {
 /** Photos and films settle into their frame as they arrive. */
 function settle() {
   $$('.who .pic img,.way .vid,.film .vid,.path-im img,.tx-im img,.duo .im img').forEach(e => gsap.fromTo(e, { yPercent: 5, scale: 1.05 }, { yPercent: -3, scale: 1, ease: 'none', scrollTrigger: { trigger: e.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
-  $$('.ba').forEach(e => { const r = e.querySelector('input'), o = { v: 88 }; ScrollTrigger.create({ trigger: e, start: 'top 62%', once: true, onEnter: () => { if (r.value === '50') gsap.to(o, { v: 50, duration: 1.6, ease: 'expo.inOut', onUpdate: () => { r.value = o.v; r.dispatchEvent(new Event('input')); } }); } }); });
+  $$('.ba').forEach(e => { const r = e.querySelector('input'), o = { v: 88 }; let held = false, tw; for (const n of ['pointerdown', 'keydown', 'input']) r.addEventListener(n, ev => { if (ev.isTrusted || !tw?.isActive()) { held = true; tw?.kill(); } }); ScrollTrigger.create({ trigger: e, start: 'top 62%', once: true, onEnter: () => { if (r.value === '50' && !held) tw = gsap.to(o, { v: 50, duration: 1.6, ease: 'expo.inOut', onUpdate: () => { r.value = o.v; r.dispatchEvent(new Event('input')); } }); } }); });
   $$('.next').forEach(e => gsap.from(e.querySelector('b'), { xPercent: -7, ease: 'none', scrollTrigger: { trigger: e, start: 'top bottom', end: 'bottom bottom', scrub: true } }));
 }
 if (!calm) document.fonts.ready.then(() => { headlines(); words(); reel(); stack(); strips(); steps(); doctor(); peek(); settle(); closing(); ScrollTrigger.sort(); ScrollTrigger.refresh(); });

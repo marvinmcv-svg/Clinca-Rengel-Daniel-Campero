@@ -51,7 +51,7 @@ def ld(path, title, desc, extra):
 def page(path, title, desc, body, script=None, now=None, extra=()):
     here = path.replace('index.html', ''); nav = ''.join(f'<a href="~{u}"{" aria-current=page" if u == now else ""}>{t}</a>' for u, t in nav_items()); lost = path == '404.html'
     alt = '' if lost else f'<link rel="canonical" href="{SITE}{"en/" if EN else ""}{here}"><link rel="alternate" hreflang="es" href="{SITE}{here}"><link rel="alternate" hreflang="en" href="{SITE}en/{here}"><link rel="alternate" hreflang="x-default" href="{SITE}{here}">'
-    tog = '' if lost else f'<a class="lang" href="@{"" if EN else "en/"}{here}" hreflang="{"es" if EN else "en"}" lang="{"es" if EN else "en"}" aria-label="{"Ver en español" if EN else "View in English"}"><span{"" if EN else " class=on"}>ES</span><span{" class=on" if EN else ""}>EN</span></a>'
+    tog = '' if lost else f'<a class="lang" href="@{"" if EN else "en/"}{here}" hreflang="{"es" if EN else "en"}" lang="{"es" if EN else "en"}"><b class="sr">{"Ver en español" if EN else "View in English"}: </b><span{"" if EN else " class=on"}>ES</span><span{" class=on" if EN else ""}>EN</span></a>'
     return f'''<!DOCTYPE html>
 <html lang="{'en' if EN else 'es'}"><head><meta charset="utf-8"><title>{title}</title>
 <meta name="description" content="{desc}">
@@ -68,7 +68,7 @@ def page(path, title, desc, body, script=None, now=None, extra=()):
 <main id="main">
 {body}
 </main>
-<footer><p class="big">{T('Porque cada sonrisa merece una segunda oportunidad.', 'Because every smile deserves a second chance.')}</p><div class="cols"><p>{T('Calle Ballivián 763, entre el primer anillo y la calle Oruro', 'Calle Ballivián 763, between the first ring road and Calle Oruro')}<br>Clínica Rengel, {T('2.º piso, consultorio 210', '2nd floor, office 210')}<br>Santa Cruz de la Sierra</p>
+<footer><h2 class="big">{T('Porque cada sonrisa merece una segunda oportunidad.', 'Because every smile deserves a second chance.')}</h2><div class="cols"><p>{T('Calle Ballivián 763, entre el primer anillo y la calle Oruro', 'Calle Ballivián 763, between the first ring road and Calle Oruro')}<br>Clínica Rengel, {T('2.º piso, consultorio 210', '2nd floor, office 210')}<br>Santa Cruz de la Sierra</p>
 <ul><li><a href="{MAP}" target="_blank" rel="noopener">{T('Abrir en Google Maps', 'Open in Google Maps')}</a></li><li><a href="https://wa.me/{WA_NUM}" target="_blank" rel="noopener">WhatsApp 766 16930</a></li><li><a href="https://www.instagram.com/dr.danielcampero/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/DrDanielCamperoB/" target="_blank" rel="noopener">Facebook</a></li></ul>
 <ul>{''.join(f'<li><a href="~{u}">{t}</a></li>' for u, t in nav_items())}</ul></div></footer>
 <script src="@js/vendor/gsap.min.js"></script><script src="@js/vendor/ScrollTrigger.min.js"></script><script src="@js/vendor/SplitText.min.js"></script><script src="@js/vendor/lenis.min.js"></script>
