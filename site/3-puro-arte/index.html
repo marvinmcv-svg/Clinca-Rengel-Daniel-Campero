@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Puro arte</title>
+<meta name="claude:search" content="Concept 3 of 6 for a dental clinic home page. A dark gallery where the visitor lights a macro photograph of ceramic teeth with the pointer, walks a sideways exhibition of finished pieces, compares before and after, and books by WhatsApp.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../shared/core.css">
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
+<style>
+:root{color-scheme:dark;--bg:#0a0a0c;--ink:#edece8;--dim:#a9a9ab;
+--k-bg:#17171a;--k-ink:var(--ink);--k-soft:#b4b4b6;--k-line:#55555b;--k-accent:#edece8;--k-on:#0a0a0c;--k-field:transparent;--k-chat:#edece8;--k-chat-on:#0a0a0c;--k-r:2px;--k-font:"Instrument Sans",sans-serif;--k-err:#ffb3b3}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",sans-serif}
+h1,h2,h3{font-family:"Bodoni Moda",serif;font-optical-sizing:auto;font-weight:420;line-height:1;letter-spacing:-.025em}h1 i,h2 i{font-weight:400}
+h1{font-size:clamp(4.6rem,17vw,6rem)}h2{font-size:clamp(2.5rem,6.4vw,5.8rem)}
+@media(min-width:1100px){h1{font-size:min(15vw,15rem)}}
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px clamp(16px,3.4vw,52px);mix-blend-mode:normal;transition:background .4s}
+.top.s{background:rgb(10 10 12/.92)}.top nav{display:flex;gap:28px}.top nav a,.txtlink{text-decoration:none;padding:12px 0}.top nav a:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:clip;background:#000}
+.hero .gl{position:absolute;inset:0}.hero canvas{width:100%;height:100%}.no-gl .hero .gl{background:url(../assets/img/lab-modelo.webp) center/cover}
+.hero::after{content:"";position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(rgb(0 0 0/.72),transparent);pointer-events:none}
+.hero h1{position:absolute;left:clamp(12px,2.6vw,40px);bottom:clamp(110px,11vh,130px);pointer-events:none;text-shadow:0 4px 40px rgb(0 0 0/.55)}
+.hero p{position:absolute;right:clamp(16px,3.4vw,52px);bottom:clamp(110px,14vh,150px);width:min(21rem,40vw);text-shadow:0 1px 14px #000}
+.intro{padding:clamp(100px,14vw,220px) clamp(16px,3.4vw,52px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}.intro h2{grid-column:1/11;line-height:1.06}.intro p{grid-column:7/12;margin-top:24px;font-size:19px;color:#cfcfce}
+.expo{overflow:clip}.track{display:flex;gap:clamp(28px,6vw,110px);padding:0 clamp(16px,3.4vw,52px) 40px;width:max-content;align-items:center;min-height:100vh}
+.track figure{width:min(62vh,76vw);flex:none}.track figure:nth-child(even){margin-top:14vh}.track figure:nth-child(3n){width:min(76vh,82vw)}
+.track .f{overflow:hidden;background:#111;aspect-ratio:1}.track img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}.track figcaption{display:flex;justify-content:space-between;gap:20px;padding-top:14px;color:var(--dim);font-size:15.5px}.track figcaption b{font:400 1.7rem/1.1 "Bodoni Moda",serif;color:var(--ink)}
+.track .say{width:min(34rem,80vw);flex:none}.track .say p{margin-top:20px;color:#cfcfce;font-size:19px}
+@media(max-width:899px),(prefers-reduced-motion:reduce){.expo{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#777 transparent}.track{min-height:0;padding-bottom:30px}.track>*{scroll-snap-align:center}.track figure:nth-child(n){width:76vw;margin-top:0;max-width:440px}}
+.film{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,90px);align-items:end;padding:clamp(90px,12vw,190px) clamp(16px,3.4vw,52px) 0 0}.film p{margin-top:20px;font-size:19px;color:#cfcfce}.film video{aspect-ratio:16/9}@media(max-width:820px){.film{grid-template-columns:minmax(0,1fr);padding-right:0}.film>div:last-child{padding:0 16px}}
+.cases{padding:clamp(100px,13vw,200px) 0 0}.cases .row{padding:0 clamp(16px,3.4vw,52px) 40px;display:flex;flex-wrap:wrap;gap:18px 60px;align-items:end;justify-content:space-between}.cases .row p{max-width:26rem;color:#cfcfce}.cases .ba{height:min(92vh,56vw);min-height:290px}
+.cases .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}.cases .two .t{display:grid;align-content:center;padding:clamp(28px,6vw,100px)}.cases .two .t p{margin-top:18px;color:#cfcfce;max-width:26rem}.cases .two .ba{height:auto;aspect-ratio:1.1}
+.dr{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:0;background:#77777c;color:#0a0a0c}.dr img{width:100%;height:100%;object-fit:cover;min-height:70vh}.dr div{padding:clamp(36px,6vw,110px);align-self:end;background:var(--ink);height:100%;display:flex;flex-direction:column;justify-content:flex-end}.dr p{margin-top:20px;font-size:19px;max-width:30rem}
+.serv{padding:clamp(100px,13vw,200px) clamp(16px,3.4vw,52px)}.serv p.big{font:400 clamp(2.1rem,6vw,5.4rem)/1.16 "Bodoni Moda",serif;letter-spacing:-.02em}.serv button{font:inherit;letter-spacing:inherit;background:none;border:0;padding:0;display:inline;text-align:left;border-bottom:1px solid #6e6e73;transition:font-style 0s,border-color .3s}.serv button:hover,.serv button[aria-pressed=true]{font-style:italic;border-color:var(--ink)}.serv .ans{min-height:5.4em;margin-top:44px;max-width:36rem;font-size:20px;color:#cfcfce}
+.book{background:#17171a;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,7vw,120px);padding:clamp(80px,10vw,160px) clamp(16px,3.4vw,52px)}
+footer{padding:70px clamp(16px,3.4vw,52px) 120px;display:flex;flex-wrap:wrap;gap:30px 90px;color:#cfcfce}footer a{display:inline-block;padding:6px 0}
+@media(max-width:820px){.top nav{display:none}.hero p{left:16px;right:16px;width:auto;max-width:23rem;bottom:92px}.hero h1{bottom:190px}.intro h2,.intro p{grid-column:1/-1}.cases .two,.dr,.book{grid-template-columns:minmax(0,1fr)}.dr img{min-height:0}.cases .ba{height:64vw}}
+</style></head><body>
+<a class="skip" href="#cita">Ir a agendar</a>
+<header class="top"><a class="brand" href="#inicio"><img src="../assets/img/rengel.webp" alt=""><span><b>Clínica Rengel</b><span>Odontología</span></span></a><nav aria-label="Principal"><a href="#obra">Obra</a><a href="#casos">Casos</a><a href="#doctor">El equipo</a></nav><a class="txtlink" href="#cita" style="text-decoration:underline;text-underline-offset:7px">Agendar cita</a></header>
+<main><section class="hero" id="inicio"><div class="gl"><canvas role="img" aria-label="Cuatro coronas de cerámica sobre un modelo de yeso, reflejadas en una superficie negra"></canvas></div><h1>Puro <i>arte</i></h1><p>Rehabilitación oral y estética dental en la Clínica Rengel, Santa Cruz de la Sierra.</p></section>
+<section class="intro"><h2>Un buen diente de cerámica es el que <i>nadie nota</i></h2><p>Forma, brillo, translucidez, el borde apenas irregular. Fotografiamos cada pieza porque en rehabilitación oral los detalles son el tratamiento.</p></section>
+<section class="expo" id="obra" tabindex="0" aria-label="Galería de piezas"><div class="track">
+<div class="say"><h2>Siete piezas</h2><p>Todas son trabajos reales de la clínica.</p></div>
+<figure><div class="f"><img src="../assets/img/lab-molar.webp" alt="Corona de un molar sobre modelo, con surcos y brillo naturales"></div><figcaption><b>Molar</b>Metal cerámica</figcaption></figure>
+<figure><div class="f"><img src="../assets/img/lab-puente.webp" alt="Puente de cuatro piezas sobre tela oscura"></div><figcaption><b>Puente</b>Metal cerámica</figcaption></figure>
+<figure><div class="f"><img src="../assets/img/lab-brillo.webp" alt="Dientes anteriores de cerámica, detalle del brillo"></div><figcaption><b>Coronas anteriores</b>Cerámica</figcaption></figure>
+<figure><div class="f"><img src="../assets/img/lab-carillas.webp" alt="Dos carillas sobre modelo de yeso"></div><figcaption><b>Dos carillas</b>Dientes centrales</figcaption></figure>
+<figure><div class="f"><img src="../assets/img/lab-corona.webp" alt="Corona sobre modelo de yeso"></div><figcaption><b>Corona</b>Sobre modelo de yeso</figcaption></figure>
+<figure><div class="f"><img src="../assets/img/lab-arcada.webp" alt="Puente montado en un modelo de media arcada"></div><figcaption><b>Media arcada</b>Prueba en modelo</figcaption></figure>
+<figure><div class="f"><img src="../assets/img/lab-puente2.webp" alt="Puente visto desde arriba sobre fondo oscuro"></div><figcaption><b>Puente, otra vista</b>Metal cerámica</figcaption></figure></div></section>
+<section class="film"><div data-video="disilicato|Seis piezas de disilicato de litio se colocan sobre un modelo|634|360"></div><div><h2>Disilicato <i>de litio</i></h2><p>Una cerámica que imita la anatomía, el color y la translucidez de un diente, con alta resistencia.</p></div></section>
+<section class="cases" id="casos"><div class="row"><h2>La pieza, <i>en su lugar</i></h2><p>Desliza sobre la imagen para comparar el antes y el después.</p></div><div data-ba="sonrisa|Rehabilitación de la sonrisa con carillas|1200|676"></div>
+<div class="two"><div class="t"><h2>Sostener <i>el espacio</i></h2><p>Un puente recupera la pieza ausente y vuelve a cerrar la línea de la mordida.</p></div><div data-ba="caso3|Puente de metal cerámica|900|900"></div></div></section>
+<section class="dr" id="doctor"><img src="../assets/img/doctor-guante.webp" alt="El Dr. Daniel Campero sostiene un modelo transparente de un molar" width="1350" height="735" style="object-position:41% 50%" loading="lazy"><div><h2>Dr. Daniel Campero</h2><p>Dedicado a la rehabilitación oral y la estética dental. Lo acompaña un equipo que incluye implantología, con el Dr. Orlando Ossa. “La mejor parte de los tratamientos es lograr ver el cambio y la felicidad del paciente.”</p></div></section>
+<section class="serv" id="tratamientos"><p class="big"></p><p class="ans" aria-live="polite"></p></section>
+<section class="book" id="cita"><h2>Reserva una <i>consulta</i></h2><div id="bk"></div></section></main>
+<footer><p>Calle Ballivián 763, primer anillo<br>Clínica Rengel, 2.º piso, consultorio 210<br>Santa Cruz de la Sierra</p><p><a data-map target="_blank" rel="noopener">Abrir en Google Maps</a><br>WhatsApp 766 16930</p><p><a href="https://www.instagram.com/dr.danielcampero/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/DrDanielCamperoB/" target="_blank" rel="noopener">Facebook</a></p></footer>
+<script src="../vendor/gsap.min.js"></script><script src="../vendor/ScrollTrigger.min.js"></script><script src="../vendor/lenis.min.js"></script>
+<script type="module">
+import {shell,booking,motion,CLINIC,calm} from '../shared/core.js';
+document.querySelector('[data-map]').href=CLINIC.map;booking(document.querySelector('#bk'));shell();motion();
+const T=[['Carillas','Láminas de cerámica que cubren la cara visible del diente para corregir forma y color.'],['coronas','Protegen un diente roto o desgastado y le devuelven su forma, con perno cuando queda poca estructura.'],['puentes','Reemplazan una pieza ausente apoyándose en los dientes vecinos.'],['blanqueamiento','Aclara el tono natural, después de confirmar que dientes y encías estén sanos.'],['implantes','Reemplazan la raíz de un diente perdido para sostener una pieza nueva.'],['rehabilitación oral','Un plan completo cuando hay varias piezas por recuperar.']];
+const big=document.querySelector('.big'),ans=document.querySelector('.ans');big.innerHTML=T.map(([t],i)=>`<button type="button" aria-pressed="${!i}">${t}</button>${i<T.length-2?', ':i==T.length-2?' y ':'.'}`).join('');ans.textContent=T[0][1];
+const bs=[...big.children];bs.forEach((b,i)=>{const f=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));ans.textContent=T[i][1]};b.onclick=f;b.onpointerenter=e=>e.pointerType==='mouse'&&f();});
+ScrollTrigger.create({start:'top -60%',end:'max',toggleClass:{targets:'.top',className:'s'}});
+gsap.matchMedia().add('(min-width:900px) and (prefers-reduced-motion:no-preference)',()=>{const tr=document.querySelector('.track'),d=()=>tr.scrollWidth-innerWidth;const tw=gsap.to(tr,{x:()=>-d(),ease:'none',scrollTrigger:{trigger:'.expo',pin:true,scrub:.6,start:'top top',end:()=>'+='+d(),invalidateOnRefresh:true}});
+ gsap.utils.toArray('.track img').forEach(i=>gsap.fromTo(i,{xPercent:-6},{xPercent:6,ease:'none',scrollTrigger:{trigger:i,containerAnimation:tw,start:'left right',end:'right left',scrub:true}}));});
+// The hero photograph is relit in real time: surface relief is estimated from the photo and a lamp follows the pointer.
+const {THREE,stage}=await import('../shared/stage.js');const st=stage(document.querySelector('canvas'),{boxes:null,maxDpr:1.6});
+if(st){const tex=await new THREE.TextureLoader().loadAsync('../assets/img/lab-modelo.webp');tex.colorSpace=THREE.NoColorSpace;tex.generateMipmaps=true;tex.minFilter=THREE.LinearMipmapLinearFilter;
+const U={t:{value:tex},r:{value:1},l:{value:new THREE.Vector2(.62,.5)},k:{value:calm?1:0},z:{value:1},px:{value:new THREE.Vector2(1/1390,1/1361)}};st.renderer.toneMapping=THREE.NoToneMapping;st.renderer.outputColorSpace=THREE.LinearSRGBColorSpace;
+st.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:U,depthTest:false,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`
+varying vec2 v;uniform sampler2D t;uniform float r,k,z;uniform vec2 l,px;
+float L(vec2 p,float b){return dot(texture2D(t,p,b).rgb,vec3(.3,.59,.11));}
+void main(){float ir=1390./1361.;vec2 s=r>ir?vec2(1.,ir/r):vec2(r/ir,1.);vec2 c=vec2(.50,.50);vec2 p=(v-.5)*s/z+c;
+ vec2 e=px*3.;float gx=L(p+vec2(e.x,0.),1.6)-L(p-vec2(e.x,0.),1.6),gy=L(p+vec2(0.,e.y),1.6)-L(p-vec2(0.,e.y),1.6);
+ vec2 E=px*14.;gx+=.8*(L(p+vec2(E.x,0.),4.5)-L(p-vec2(E.x,0.),4.5));gy+=.8*(L(p+vec2(0.,E.y),4.)-L(p-vec2(0.,E.y),4.));
+ vec3 n=normalize(vec3(-gx*1.7,-gy*1.7,1.));vec2 d=(l-v)*vec2(r,1.);float q=length(d);vec3 li=normalize(vec3(d,.34));
+ float fall=exp(-q*q*3.4),df=max(dot(n,li),0.),sp=pow(max(dot(reflect(-li,n),vec3(0.,0.,1.)),0.),26.);
+ vec3 a=texture2D(t,p).rgb;a*=a;vec3 amb=a*vec3(.10,.105,.13);vec3 lit=a*(df*2.0*fall)*vec3(.96,.98,1.02)+sp*fall*.2*smoothstep(.3,.8,L(p,1.));
+ vec3 o=amb+lit*k;o*=1.-.55*smoothstep(.0,.42,.36-v.y);o=mix(vec3(dot(o,vec3(.3,.59,.11))),o,.82);o=o/(1.+o*.42);gl_FragColor=vec4(pow(o,vec3(1./2.05)),1.);}`})));
+st.onsize=()=>U.r.value=st.aspect;let used=false;addEventListener('pointermove',()=>used=true,{once:true,passive:true});
+const lamp=new THREE.Vector2(.62,.52);st.frame=t=>{if(used&&matchMedia('(hover:hover)').matches)lamp.set(st.pointer.x*.5+.5,st.pointer.y*.5+.5);else if(!calm)lamp.set(.5+Math.sin(t*.45)*.27,.52+Math.cos(t*.62)*.13);U.l.value.lerp(lamp,.07);};
+st.start();if(!calm){gsap.to(U.k,{value:1,duration:2.2,ease:'power2.out'});gsap.fromTo(U.z,{value:1.16},{value:1.02,duration:3,ease:'expo.out'});gsap.to(U.z,{value:1.35,ease:'none',immediateRender:false,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});}}
+</script></body></html>

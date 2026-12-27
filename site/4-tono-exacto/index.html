@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Tono exacto</title>
+<meta name="claude:search" content="Concept 4 of 6 for a dental clinic home page. A clean page in the clinic teal where the visitor slides a shade guide and a 3D smile changes tone, then books by WhatsApp with that tone, sees a real smile video and meets the doctor.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../shared/core.css">
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
+<style>
+:root{color-scheme:light;--bg:#f4fafb;--teal:#007c89;--navy:#0b2a4a;--cy:#bfeef2;
+--k-bg:#fff;--k-ink:var(--navy);--k-soft:#48617a;--k-line:#a9c8d1;--k-accent:var(--teal);--k-chat:var(--navy);--k-chat-on:#fff;--k-r:14px;--k-font:"Red Hat Text",sans-serif}
+body{background:var(--bg);color:var(--navy);font:420 17px/1.55 "Red Hat Text",sans-serif}
+h1,h2,h3{font-family:"Red Hat Display",sans-serif;font-weight:780;letter-spacing:-.03em;line-height:1.04}
+h1{font-size:clamp(2.6rem,6.2vw,5.6rem)}h2{font-size:clamp(2rem,4.3vw,3.7rem)}
+.top{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px clamp(16px,3.4vw,52px)}
+.top nav{display:flex;gap:28px;font-weight:550}.top nav a{text-decoration:none;padding:12px 0}.top nav a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:7px}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:14px;background:var(--navy);color:#fff;font-weight:650;text-decoration:none}.cta:hover{background:var(--teal)}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(#fff,#d9f1f4 78%,#c4e8ed);overflow:clip;padding-top:clamp(100px,14vh,150px)}
+.hero .tx{padding:0 clamp(16px,3.4vw,52px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 60px;position:relative;z-index:2}.hero h1{max-width:11ch}.hero .tx p{max-width:25rem;font-size:19px;padding-bottom:8px}
+.hero .gl{flex:1;min-height:230px;position:relative}.hero .gl canvas{position:absolute;inset:0;width:100%;height:100%}
+.shade{position:relative;z-index:2;margin:0 auto 92px;width:min(760px,calc(100% - 32px))}
+.shade output{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-weight:600}.shade output b{font:780 1.9rem/1 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}
+.shade .r{position:relative;height:64px;border-radius:18px;display:flex;overflow:hidden;box-shadow:0 14px 34px -14px rgb(11 42 74/.45)}.shade .r i{flex:1}
+.shade .k{position:absolute;top:-6px;bottom:-6px;width:16px;margin-left:-8px;border-radius:9px;background:var(--navy);border:3px solid #fff;pointer-events:none;left:var(--x,80%)}
+.shade .w{position:relative}.shade input{position:absolute;inset:-6px 0;width:100%;height:76px;opacity:0;margin:0;cursor:ew-resize}.shade .w:focus-within{outline:3px solid var(--teal);outline-offset:6px;border-radius:18px}
+.shade p{font-size:14.5px;margin-top:12px;color:#33506a}
+.book{background:var(--teal);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,5vw,90px);align-items:end;padding:clamp(70px,8vw,120px) clamp(16px,3.4vw,52px) 0;overflow:clip}
+.book .l h2{margin-bottom:14px}.book .l img{width:min(100%,520px);margin:26px auto 0}.book .c{background:#fff;color:var(--navy);border-radius:26px;padding:clamp(20px,3vw,44px);margin-bottom:clamp(60px,8vw,120px);box-shadow:0 30px 60px -26px rgb(3 32 40/.6)}
+.smile{position:relative;background:#241512}.smile .vid{height:min(100vh,56vw);min-height:460px}.smile .ov{position:absolute;left:clamp(16px,3.4vw,52px);bottom:clamp(76px,8vw,110px);color:#fff;max-width:34rem;text-shadow:0 2px 22px rgb(0 0 0/.75)}.smile .ov p{margin-top:12px;font-size:19px}.smile .vid::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgb(20 8 6/.82));pointer-events:none}.smile .vid button{z-index:2;bottom:86px}
+.sec{padding:clamp(80px,10vw,160px) clamp(16px,3.4vw,52px)}
+.tr{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,90px);align-items:start}
+.tr .im{position:sticky;top:90px;aspect-ratio:1;border-radius:26px;overflow:hidden;background:#dfeff1}.tr .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .5s,transform 1.1s cubic-bezier(.16,1,.3,1)}.tr .im img.on{opacity:1;transform:none}
+.tr ul{margin-top:34px}.tr li{border-top:1.5px solid #b5d3da}.tr li button{width:100%;background:none;border:0;padding:17px 0;text-align:left;font:680 clamp(1.25rem,2.1vw,1.7rem)/1.2 "Red Hat Display",sans-serif;letter-spacing:-.02em;color:#45617b}.tr li button:hover{color:var(--teal)}.tr li button[aria-expanded=true]{color:var(--navy)}
+.tr li p{display:none;padding:0 0 22px;max-width:32rem}.tr li button[aria-expanded=true]+p{display:block}
+.cs{padding-top:0}.cs h2{max-width:16ch}.cs .g{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:18px;margin-top:40px}.cs .ba{border-radius:26px;height:clamp(250px,34vw,520px)}
+.go{background:var(--navy);color:#e4f3f6;display:grid;grid-template-columns:minmax(0,1fr) min(330px,30vw);gap:40px clamp(28px,7vw,120px);align-items:center}.go p{margin-top:18px;font-size:19px;max-width:32rem}.go a{display:inline-block;padding:6px 0}.go .vid{border-radius:26px;aspect-ratio:9/16}.go .wa{padding:12px 24px;margin-top:26px;display:inline-flex}
+footer{background:var(--navy);color:#c5d9e2;padding:0 clamp(16px,3.4vw,52px) 110px;display:flex;flex-wrap:wrap;gap:20px 70px}footer a{display:inline-block;padding:6px 0}
+@media(max-width:860px){.top nav{display:none}.book,.tr,.go,.cs .g{grid-template-columns:minmax(0,1fr)}.book .l img{order:2;width:72%;margin-top:10px}.book{padding-top:70px}.book .c{order:-1;margin-bottom:0}.tr .im{position:relative;top:0;aspect-ratio:1.3}.go .vid{max-width:270px}.smile .vid{height:74svh}.shade{margin-bottom:96px}}
+</style></head><body><a class="skip" href="#cita">Ir a agendar</a>
+<header class="top"><a class="brand" href="#inicio"><img src="../assets/img/rengel.webp" alt=""><span><b>Clínica Rengel</b><span>Odontología</span></span></a><nav aria-label="Principal"><a href="#tratamientos">Tratamientos</a><a href="#casos">Casos</a><a href="#equipo">El equipo</a><a href="#lugar">Cómo llegar</a></nav><a class="cta" href="#cita">Agendar</a></header>
+<main><section class="hero" id="inicio"><div class="tx"><h1>El tono exacto de tu sonrisa</h1><p>Carillas, coronas y blanqueamiento en la Clínica Rengel, Santa Cruz de la Sierra. Desliza y elige cómo te gustaría verte.</p></div>
+<div class="gl"><canvas role="img" aria-label="Dientes superiores en 3D que cambian de tono con el control"></canvas></div>
+<div class="shade"><output for="sh"><span id="sd"></span><b id="sn"></b></output><div class="w"><div class="r" aria-hidden="true"></div><span class="k"></span><input id="sh" type="range" min="0" max="7" step="1" value="1" aria-label="Tono del diente"></div><p>Referencia en pantalla. El tono final se elige en el consultorio, con luz natural.</p></div></section>
+<section class="book" id="cita"><div class="l" id="equipo"><h2>Te recibe el Dr. Daniel Campero</h2><p>Dedicado a la rehabilitación oral y la estética dental, junto a un equipo que incluye implantología con el Dr. Orlando Ossa.</p><img src="../assets/img/doctor-recorte.webp" alt="Dr. Daniel Campero, brazos cruzados y sonriendo" width="680" height="811"></div><div class="c"><h2 class="sr">Agendar una cita</h2><div id="bk"></div></div></section>
+<section class="smile"><div data-video="sonrisa|Un paciente sonríe antes y después de su rehabilitación|960|540"></div><div class="ov"><h2>Así se ve volver a sonreír</h2><p>El mismo paciente, antes y después de sus carillas.</p></div></section>
+<section class="sec tr" id="tratamientos"><div class="im"></div><div><h2>Todo tu tratamiento en un mismo lugar</h2><ul></ul></div></section>
+<section class="sec cs" id="casos"><h2>Desliza y compara</h2><div class="g"><div data-ba="caso1|Coronas en dientes anteriores"></div><div data-ba="caso3|Puente de metal cerámica|900|900"></div></div></section>
+<section class="sec go" id="lugar"><div><h2>De la calle al consultorio en un minuto</h2><p>Calle Ballivián 763, primer anillo<br>Clínica Rengel, 2.º piso, consultorio 210<br>Santa Cruz de la Sierra</p><p><a data-map target="_blank" rel="noopener">Abrir en Google Maps</a></p><a data-wa="Escribir al 766 16930"></a></div><div data-video="como-llegar|Recorrido desde la calle hasta el consultorio|480|854"></div></section></main>
+<footer><p>#TransformaTuConfianza</p><p><a href="https://www.instagram.com/dr.danielcampero/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/DrDanielCamperoB/" target="_blank" rel="noopener">Facebook</a></p></footer>
+<script src="../vendor/gsap.min.js"></script><script src="../vendor/ScrollTrigger.min.js"></script><script src="../vendor/lenis.min.js"></script>
+<script type="module">
+import {shell,booking,motion,CLINIC,calm} from '../shared/core.js';
+document.querySelector('[data-map]').href=CLINIC.map;const bk=booking(document.querySelector('#bk'));shell();motion();
+const T=[['Estética dental','Carillas, blanqueamiento y diseño digital de sonrisa para planificar el resultado antes de empezar.','lab-carillas'],['Rehabilitación oral','Coronas, puentes, incrustaciones y prótesis para reconstruir o reemplazar dientes.','lab-puente'],['Implantes','Una raíz nueva para sostener el diente que falta.','lab-molar'],['Endodoncia','El tratamiento de conducto que permite conservar un diente dañado por dentro.','v-salvar-un-diente'],['Periodoncia','Cuidado de la encía, el hueso y todo lo que sostiene al diente.','lab-brillo'],['Cirugía bucal','Extracciones, incluidos los terceros molares, y otros procedimientos.','lab-arcada'],['Odontología integral y para niños','Diagnóstico, prevención y tratamiento para toda la familia.','doctor-modelo']];
+const im=document.querySelector('.tr .im'),ul=document.querySelector('.tr ul');im.innerHTML=T.map((t,i)=>`<img src="../assets/img/${t[2]}.webp" alt="" class="${i?'':'on'}" loading="lazy">`).join('');ul.innerHTML=T.map((t,i)=>`<li><button type="button" aria-expanded="${!i}">${t[0]}</button><p>${t[1]}</p></li>`).join('');
+const bs=[...ul.querySelectorAll('button')];bs.forEach((b,i)=>b.onclick=()=>{bs.forEach((x,k)=>{x.setAttribute('aria-expanded',k===i);im.children[k].classList.toggle('on',k===i)});ScrollTrigger.refresh();});
+const S=[['A4','#d2ad72','Cálido e intenso'],['A3.5','#dcbc86','Cálido'],['A3','#e3c99a','Natural cálido'],['A2','#ebd7b3','Natural'],['A1','#f1e4ca','Natural claro'],['B1','#f5edda','Claro'],['BL2','#f8f4e9','Muy claro'],['BL1','#fcfbf6','El más claro']];
+const sh=document.querySelector('#sh');document.querySelector('.shade .r').innerHTML=S.map(s=>`<i style="background:${s[1]}"></i>`).join('');
+let paint=()=>{};const cur={v:1};const label=()=>{const s=S[+sh.value];document.querySelector('#sn').textContent=s[0];document.querySelector('#sd').textContent=s[2];document.querySelector('.shade').style.setProperty('--x',(+sh.value+.5)/8*100+'%');sh.setAttribute('aria-valuetext',`${s[0]}, ${s[2]}`)};
+let touched=false;sh.oninput=()=>{touched=true;label();gsap.to(cur,{v:+sh.value,duration:calm?0:.7,ease:'power3.out',overwrite:true,onUpdate:()=>paint()});bk.set({extra:`tono de referencia ${S[+sh.value][0]}`});};label();
+const names=['incisor','lateral','canine','premolar','molarcrown'];
+const [{THREE,stage,geo,ceramic,view,arch},...G]=await Promise.all([import('../shared/stage.js'),...names.map(n=>import(`../assets/geo/${n}.js`))]);
+const st=stage(document.querySelector('canvas'),{fov:22,z:9,exposure:1.12,ambient:'#5d6468',boxes:[[0,7,3,9,3,9],[-5,1,5,1.4,6,7],[5.5,0,3,1.2,6,6],[0,-6,3,9,3,1.2],[1.6,2.4,8,3.4,.7,8]]});
+if(st){const mat=ceramic({envMapIntensity:.72}),g=Object.fromEntries(names.map((n,i)=>[n,geo(G[i].default)])),grp=new THREE.Group();st.scene.add(grp);
+const teeth=arch().map(a=>{const m=new THREE.Mesh(g[a.type],mat),h=new THREE.Group();m.rotation.z=Math.PI;m.scale.set(a.s*(a.i<2?.92:1.04),a.s*(a.i>2?1.12:1),a.s*.95);h.position.set(a.x,0,a.z);h.rotation.y=a.ry;h.add(m);grp.add(h);h.userData=a;return h;});
+const gm=new THREE.MeshPhysicalMaterial({color:'#e58d88',roughness:.35,clearcoat:.8,clearcoatRoughness:.2,envMapIntensity:.6}),ord=[...teeth].sort((a,b)=>a.position.x-b.position.x).map(h=>new THREE.Vector3(h.position.x,.11,h.position.z-.02));const gt=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ord),120,.37,20),gm);gt.scale.set(1,1.0,1);grp.add(gt);
+const C=S.map(s=>new THREE.Color(s[1]));paint=()=>{const i=Math.min(6,Math.floor(cur.v));mat.color.copy(C[i]).lerp(C[i+1],cur.v-i);};paint();
+st.onsize=()=>{const v=view(st),s=Math.min(v.w/ (st.aspect<1.4?3.3:4.5),v.h/1.5);grp.scale.setScalar(s);grp.position.y=.24*s;};
+st.frame=t=>{grp.rotation.set(.10-st.eased.y*.08,st.eased.x*.28+Math.sin(t*.4)*.06,0);};st.start();
+if(!calm){teeth.forEach(h=>gsap.from(h.position,{y:2.2,duration:1.3,delay:h.userData.i*.07,ease:'expo.out'}));
+gsap.to({},{duration:1.7,onComplete(){if(touched)return;gsap.to(cur,{v:5,duration:2.4,ease:'power2.inOut',onUpdate(){if(touched){this.kill();return;}sh.value=Math.round(cur.v);label();paint();}});}});}
+else{cur.v=5;sh.value=5;label();paint();}}
+</script></body></html>

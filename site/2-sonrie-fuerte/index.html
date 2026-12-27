@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Sonríe fuerte</title>
+<meta name="claude:search" content="Concept 2 of 6 for a dental clinic home page. A playful mint, ultramarine and watermelon page with inflated 3D ceramic letters that react to touch, a dental floss line, before and after cases and a WhatsApp booking card in the first screen.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../shared/core.css">
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
+<style>
+:root{color-scheme:light;--mint:#c8f1e4;--ultra:#2b2bd9;--deep:#12126b;--melon:#ff4f6d;
+--k-bg:#fff;--k-ink:var(--deep);--k-soft:#46469a;--k-line:#a9a9ee;--k-accent:var(--ultra);--k-chat:var(--melon);--k-chat-on:#0b0b4a;--k-r:18px;--k-font:"Figtree",sans-serif}
+body{background:var(--mint);color:var(--deep);font:450 17.5px/1.5 "Figtree",sans-serif}
+h1,h2,h3{font-family:"Unbounded",sans-serif;color:var(--ultra);line-height:1.04;letter-spacing:-.035em;font-weight:760}
+h2{font-size:clamp(2rem,5.2vw,4.7rem)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px clamp(16px,3.4vw,52px);position:absolute;inset:0 0 auto;z-index:20}
+.top nav{display:flex;gap:26px;font-weight:600;color:var(--ultra)}.top nav a{text-decoration:none;padding:12px 0}.top nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}.brand{color:var(--ultra)}
+.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:var(--melon);color:#0b0b4a;font-weight:700;text-decoration:none;transition:transform .5s cubic-bezier(.16,1,.3,1)}.pill:hover{transform:rotate(-2deg) scale(1.04)}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) min(390px,32vw);gap:24px;align-items:center;padding:96px clamp(16px,3.4vw,52px) 60px;overflow:clip}
+.hero .gl{position:absolute;inset:0}.hero canvas{width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.hero .txt{align-self:end;margin-bottom:34px;position:relative;pointer-events:none;max-width:30rem;font-size:19px;font-weight:550;color:var(--ultra)}
+.card{grid-column:2;grid-row:1;position:relative;background:var(--ultra);border-radius:34px;padding:26px;--k-ink:#fff;--k-soft:#d6d6ff;--k-line:#8282f5;--k-field:transparent;--k-accent:var(--mint);--k-on:var(--deep);--k-err:#ffc2cc;color:#fff;box-shadow:0 26px 50px -18px rgb(18 18 107/.55)}
+.card h2{color:#fff;font-size:1.5rem;margin-bottom:18px;letter-spacing:-.02em}.card .opts span{padding:8px 14px}.card .go{background:var(--melon);color:#0b0b4a;border-radius:99px;width:100%}.card .wa{width:100%;border-radius:99px;background:#fff;color:var(--deep)}.card .bk .back{color:#fff}
+.floss{display:block;width:100%;height:120px;overflow:visible;margin:-60px 0;position:relative;z-index:3;pointer-events:none}.floss path{fill:none;stroke:var(--melon);stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.sec{padding:clamp(90px,11vw,170px) clamp(16px,3.4vw,52px)}
+.sm{background:#fff}.sm .g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:center}.sm p{margin-top:20px;max-width:28rem}.sm .ba em{bottom:20px}.sm .ba em:first-of-type{left:8%}.sm .ba em:last-of-type{right:8%}.sm .ba{border-radius:clamp(30px,6vw,90px);aspect-ratio:1200/560}
+.sm .g+.g{margin-top:clamp(40px,6vw,90px);grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+.tr{background:var(--ultra);color:#e8e8ff}.tr h2{color:#fff;max-width:14ch}
+.tr ul{margin-top:clamp(36px,5vw,70px);display:flex;flex-direction:column}
+.tr li button{width:100%;text-align:left;background:none;border:0;border-top:3px solid #6a6af2;padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;color:#fff;font:760 clamp(1.5rem,5.6vw,5rem)/1.05 "Unbounded",sans-serif;letter-spacing:-.04em;transition:color .25s,padding .6s cubic-bezier(.16,1,.3,1)}
+.tr li button svg{width:clamp(26px,4vw,52px);transition:transform .6s cubic-bezier(.16,1,.3,1)}.tr li button:hover{color:var(--mint);padding-left:12px}.tr li button:focus-visible{outline-color:var(--mint)}
+.tr [aria-expanded=true]{color:var(--mint)}.tr [aria-expanded=true] svg{transform:rotate(45deg)}
+.tr .d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.16,1,.3,1);visibility:hidden}.tr .d.o{grid-template-rows:1fr;visibility:visible}.tr .d>div{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:center}.tr .d p{font-size:20px;max-width:34rem;padding-bottom:28px}.tr .d img{border-radius:40px;aspect-ratio:3/2;object-fit:cover;margin-bottom:28px}
+.dr{background:var(--melon);color:#0b0b4a;position:relative;overflow:clip;padding-bottom:0}.dr .g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:30px;align-items:end}.dr h2{color:#0b0b4a}.dr p{font-size:20px;max-width:30rem;margin-top:22px}.dr .g>div{padding-bottom:clamp(60px,9vw,130px)}.dr img{width:min(100%,560px);margin-inline:auto}
+.end{text-align:center;padding-bottom:140px}.end h2{font-size:clamp(2.2rem,7vw,6rem);max-width:15ch;margin:0 auto 32px}.end .wa{min-height:64px;padding:0 34px;font-size:19px;border-radius:99px}.end dl{display:flex;flex-wrap:wrap;gap:18px 56px;justify-content:center;margin-top:60px;text-align:left}.end dt{font-weight:750}.end dd a{display:inline-block;padding:6px 0}
+.no-gl .hero h1{position:static;width:auto;height:auto;clip-path:none;font-size:clamp(3rem,9vw,8rem);color:var(--melon);white-space:normal;grid-column:1;grid-row:1}.no-gl .hero .gl{display:none}.no-gl .hero .txt{grid-column:1}
+@media(max-width:900px){.no-gl .hero{padding-top:110px}.top nav{display:none}.hero{grid-template-columns:minmax(0,1fr);padding-top:0;padding-bottom:70px;gap:0}.hero .gl{position:relative;inset:auto;height:clamp(300px,82vw,56svh);margin:0 -16px}.card{grid-column:1;grid-row:auto;margin-top:18px}.hero .txt{font-size:18px}.sm .g,.sm .g+.g,.dr .g{grid-template-columns:minmax(0,1fr)}.sm .g+.g>div:last-child{order:-1}.dr .g>div{padding-bottom:0}.tr .d>div{grid-template-columns:minmax(0,1fr)}.tr .d img{display:none}}
+</style></head><body>
+<a class="skip" href="#cita">Ir a agendar</a>
+<header class="top"><a class="brand" href="#inicio"><img src="../assets/img/rengel.webp" alt=""><span><b>Clínica Rengel</b><span>Odontología</span></span></a>
+<nav aria-label="Principal"><a href="#cambios">Cambios</a><a href="#tratamientos">Tratamientos</a><a href="#doctor">El equipo</a></nav><a class="pill" href="#cita">Pedir cita</a></header>
+<main><section class="hero" id="inicio"><h1 class="sr">Sonríe fuerte</h1><div class="gl"><canvas aria-hidden="true"></canvas></div>
+<p class="txt">Odontología en la Clínica Rengel: carillas, coronas, implantes y todo lo que tu boca necesite, en Santa Cruz de la Sierra.</p>
+<aside class="card" id="cita"><h2>Pide tu cita en 3 toques</h2><div id="bk"></div></aside></section>
+<svg class="floss" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 60C100 60 1100 60 1210 60"/></svg>
+<section class="sec sm" id="cambios"><div class="g"><div><h2>Antes te tapabas la boca</h2><p>Un paciente real de la clínica, con carillas nuevas. Mueve el control y míralo tú.</p></div><div data-ba="sonrisa|Rehabilitación de la sonrisa con carillas|1200|676"></div></div>
+<div class="g"><div data-ba="caso1|Coronas en dientes anteriores"></div><div><h2>Ahora sales en todas las fotos</h2><p>Coronas de cerámica en los dientes de adelante, con la forma y el brillo de un diente natural.</p></div></div></section>
+<section class="sec tr" id="tratamientos"><h2>¿Qué le hace falta a la tuya?</h2><ul></ul></section>
+<section class="sec dr" id="doctor"><div class="g"><div><h2>Hola, soy Daniel</h2><p>Me dedico a la rehabilitación oral y la estética dental. “Yo amo verte sonreír con plena confianza.”</p><p>Me acompaña un equipo que incluye implantología, con el Dr. Orlando Ossa.</p><p><a class="pill" style="background:var(--ultra);color:#fff" href="#cita">Pedir cita</a></p></div><img src="../assets/img/doctor-recorte.webp" alt="Dr. Daniel Campero, brazos cruzados y sonriendo" width="680" height="811" loading="lazy"></div></section>
+<section class="sec end"><h2>Tu sonrisa quiere hablar</h2><a data-wa="Escribir al 766 16930"></a><dl><div><dt>Dónde</dt><dd>Calle Ballivián 763, primer anillo<br>Clínica Rengel, 2.º piso, consultorio 210<br><a data-map target="_blank" rel="noopener">Abrir en Google Maps</a></dd></div><div><dt>Síguenos</dt><dd><a href="https://www.instagram.com/dr.danielcampero/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/DrDanielCamperoB/" target="_blank" rel="noopener">Facebook</a></dd></div></dl></section></main>
+<script src="../vendor/gsap.min.js"></script><script src="../vendor/ScrollTrigger.min.js"></script><script src="../vendor/lenis.min.js"></script>
+<script type="module">
+import {shell,booking,motion,CLINIC,calm} from '../shared/core.js';
+const T=[['Carillas','Láminas de cerámica que corrigen forma y color en los dientes que más se ven.','lab-carillas'],['Coronas','Devuelven forma y fuerza a un diente roto o muy desgastado, con perno cuando hace falta.','lab-molar'],['Puentes e implantes','Dos caminos para recuperar una pieza ausente. En la evaluación vemos cuál te conviene.','lab-puente'],['Blanqueamiento','Un tono más claro para tus dientes naturales, después de revisar que estén sanos.','lab-brillo']];
+document.querySelector('.tr ul').innerHTML=T.map(([t,d,i],k)=>`<li><button type="button" aria-expanded="${!k}" aria-controls="t${k}">${t}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button><div class="d${k?'':' o'}" id="t${k}"><div><p>${d}</p><img src="../assets/img/${i}.webp" alt="" loading="lazy"></div></div></li>`).join('');
+document.querySelectorAll('.tr button').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);b.nextElementSibling.classList.toggle('o',on);setTimeout(()=>ScrollTrigger.refresh(),650)});
+document.querySelector('[data-map]').href=CLINIC.map;booking(document.querySelector('#bk'));shell();motion();
+// floss line: plucked by scroll speed and by the pointer
+const fp=document.querySelector('.floss path'),f={a:0,x:600};const drawF=()=>fp.setAttribute('d',`M-10 60C${f.x*.5} ${60+f.a} ${f.x*.5+600} ${60-f.a*.7} 1210 60`);
+if(!calm){ScrollTrigger.create({trigger:'.floss',start:'top bottom',end:'bottom top',onUpdate:s=>{const v=gsap.utils.clamp(-110,110,s.getVelocity()/14);if(Math.abs(v)>12)gsap.fromTo(f,{a:v},{a:0,duration:1.6,ease:'elastic.out(1.1,.18)',overwrite:true,onUpdate:drawF});}});}
+const [{THREE,stage,geo,ceramic,view},A,B,M]=await Promise.all([import('../shared/stage.js'),...['sonrie','fuerte','molar'].map(n=>import(`../assets/geo/${n}.js`))]);
+const cv=document.querySelector('canvas'),st=stage(cv,{fov:24,z:20,ambient:'#6fae9d',exposure:1.05,boxes:[[0,7,2,9,4,7],[-6,2,4,2,7,4.5],[6,1,3,1.6,6,3.4],[0,-6,2,10,4,.9,'#7f86ff'],[3,3,7,1.6,1.6,6]]});
+if(st){const mk=(g,o)=>{const m=new THREE.Mesh(geo(g.default),ceramic({color:'#ff3558',roughness:.16,sheen:0,envMapIntensity:.8,...o}));const h=new THREE.Group();h.add(m);st.scene.add(h);h.userData={m,sq:0,v:0,rx:0,ry:0,vx:0,vy:0};return h;};
+const a=mk(A),b=mk(B),t=mk(M,{color:'#fffdf6',envMapIntensity:.72});const all=[a,b,t],W=g=>{const x=g.userData.m.geometry.boundingBox;return x.max.x-x.min.x;},wa=W(a),wb=W(b);
+st.onsize=()=>{const v=view(st),m=innerWidth<=900,side=m?0:Math.min(390,innerWidth*.32)/st.w*v.w+v.w*.035,aw=(v.w-side)*(m?.92:.93),cx=-side/2+(m?0:.0),s=Math.min(aw/wa,v.h*.27/2.6*1);const k=aw/wa;const u=Math.min(k,m?9:v.h/7.6);
+ a.userData.s=u;b.userData.s=u*.98;const L=cx-wa*u/2,y0=m?1.4*u:1.75*u+.1;a.position.set(cx,y0+.2,0);b.position.set(L+wb*u/2+.02*v.w,y0-2.55*u+.1,.35);t.userData.s=u*(m?1.0:1.02);t.position.set(L+wa*u-(m?1.5:1.7)*u,y0-(m?4.5:4.7)*u,.9);};
+const ray=new THREE.Raycaster(),pt=new THREE.Vector2();const hit=e=>{const r=cv.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(pt,st.camera);return all.find(g=>{const bx=new THREE.Box3().setFromObject(g);return ray.ray.intersectsBox(bx);});};
+cv.addEventListener('pointerdown',e=>{const g=hit(e);if(g){g.userData.v-=5.5;g.userData.vy+=(pt.x>g.position.x/9?1:-1)*2.2;}});let lx=0;cv.addEventListener('pointermove',e=>{const g=hit(e);if(g){g.userData.vy+=gsap.utils.clamp(-.5,.5,(e.clientX-lx)*.014);g.userData.v-=.12;}lx=e.clientX;});
+let intro=calm?1:0;if(!calm)all.forEach((g,i)=>g.userData.v=-9-i*2);
+st.frame=(tm,dt)=>{all.forEach((g,i)=>{const u=g.userData;if(!calm){u.v+=(-u.sq*190-u.v*9)*dt;u.sq=gsap.utils.clamp(-.45,.45,u.sq+u.v*dt);u.vy+=(-u.ry*60-u.vy*5)*dt;u.ry+=u.vy*dt;}
+ g.scale.set(u.s*(1-u.sq*.35),u.s*(1+u.sq),u.s*(1-u.sq*.35));g.rotation.set(-st.eased.y*.10+(i==2?.22:0),u.ry+st.eased.x*.14+(i==2?-.45+Math.sin(tm*.9)*.12:0),(i==2?-.13:0)+Math.sin(tm*.8+i*2)*.012);u.m.position.y=Math.sin(tm*1.1+i*1.7)*.05;});};
+st.start();}
+</script></body></html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Segunda oportunidad</title>
+<meta name="claude:search" content="Concept 1 of 6 for a dental clinic home page. A pale, thin-typeface page where scrolling assembles an exploded 3D tooth from root, post and crown, followed by treatments, before and after cases and a fill-in-the-blank WhatsApp booking.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../shared/core.css">
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
+<style>
+:root{color-scheme:light;--bg:#f1f1ee;--ink:#14171b;--dim:#5a5f66;--blue:#1257c4;
+--k-bg:#fff;--k-ink:var(--ink);--k-soft:#5a5f66;--k-line:#c9cbc8;--k-accent:var(--blue);--k-chat:var(--ink);--k-chat-on:#fff;--k-r:99px;--k-font:"Albert Sans",sans-serif;--say-w:250}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 "Albert Sans",sans-serif}
+h1,h2{font-weight:240;letter-spacing:-.035em;line-height:1.02}h1 b,h2 b{font-weight:640}
+h1{font-size:clamp(2.7rem,6.6vw,6rem)}h2{font-size:clamp(2.3rem,5.4vw,4.9rem)}
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px clamp(16px,3.4vw,52px)}
+.top nav{display:flex;gap:28px;font-size:16px}.top nav a{text-decoration:none;padding:12px 0}.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.top .wa{min-height:46px;padding:8px 18px;font-size:15.5px;border-radius:99px}
+.bar-bg{position:fixed;inset:0 0 auto;height:76px;z-index:49;background:linear-gradient(var(--bg) 62%,transparent);pointer-events:none}
+.story{position:relative;height:520vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.pin .gl{position:absolute;inset:0}.pin canvas{width:100%;height:100%}
+.pin .t{position:absolute;padding:0 clamp(16px,3.4vw,52px)}
+.h{left:0;top:15vh;max-width:min(100%,56rem);z-index:2}
+.lead{left:0;bottom:13vh;width:min(100%,27rem)}.lead p{font-size:18px}.lead .wa{margin-top:20px;border-radius:99px}
+.st{opacity:0;visibility:hidden;top:50%;transform:translateY(-50%);width:min(100%,38rem)}.st p{margin-top:18px;max-width:29rem;font-size:18px;color:var(--dim)}
+.st.r{right:0}.st.l{left:0}
+.tag{position:absolute;left:0;top:0;font-size:15px;font-weight:550;white-space:nowrap;pointer-events:none;will-change:transform}.tag::before{content:"";position:absolute;right:calc(100% + 8px);top:50%;width:clamp(26px,5vw,84px);height:1px;background:var(--ink)}
+.sec{padding:clamp(80px,12vw,180px) clamp(16px,3.4vw,52px)}
+.list{border-top:1px solid var(--ink);margin-top:clamp(36px,5vw,72px)}
+.list li{border-bottom:1px solid #bfc1be;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 180px;gap:24px;align-items:center;padding:20px 0;transition:padding .6s cubic-bezier(.16,1,.3,1)}
+.list h3{font-size:clamp(1.7rem,3.5vw,3.1rem);font-weight:260;letter-spacing:-.03em;line-height:1.1;transition:font-weight .5s}.list p{color:var(--dim);max-width:34rem}
+.list .im{height:92px;overflow:hidden;border-radius:46px}.list img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.list li:hover{padding-left:18px}.list li:hover h3{font-weight:620}.list li:hover img{transform:scale(1.14)}
+.case{background:#0a0b0d;color:#f2f2ee;padding-inline:0;padding-bottom:0}.case .hd{padding:0 clamp(16px,3.4vw,52px) clamp(32px,4vw,60px);display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between;align-items:end}.case .hd p{max-width:26rem;color:#c3c5c6}
+.case .ba{height:min(74vh,52vw);min-height:300px}.pair{display:grid;grid-template-columns:1fr 1fr}.pair .ba{height:clamp(240px,30vw,460px)}
+.doc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,110px);align-items:center}
+.doc img{width:100%;border-radius:28px}.doc p{max-width:32rem;margin-top:22px;font-size:19px}.doc h2{margin-bottom:8px}
+.film{display:grid;grid-template-columns:minmax(0,1fr) min(340px,34vw);gap:clamp(28px,6vw,110px);align-items:center;border-top:1px solid #bfc1be}.film .vid{border-radius:28px}.film video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:28px;background:#1866b8}.film p{margin-top:22px;max-width:32rem;font-size:19px}
+.book{background:#fff}.book h2{margin-bottom:clamp(28px,4vw,56px)}
+footer{background:var(--ink);color:#eceeea;padding:clamp(60px,8vw,120px) clamp(16px,3.4vw,52px) 110px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;align-items:start}footer .vid{border-radius:22px;max-width:260px}footer .big{grid-column:1/-1;font-size:clamp(2.6rem,9.8vw,6rem);letter-spacing:-.04em;font-weight:220;line-height:1}footer p:not(.big){max-width:24rem;color:#c5c9c6}footer a{display:inline-block;padding:6px 0}
+@media(max-width:820px){.top nav{display:none}.h{top:92px}.lead{bottom:92px}.lead p{font-size:16px;max-width:21rem}.lead .wa{margin-top:14px}.st{top:auto;bottom:88px;transform:none}.st p{margin-top:10px;font-size:16.5px}.tag{font-size:14px}.h h1{font-size:clamp(2.3rem,10.4vw,4.4rem)}.tag::before{width:24px}
+.list li{grid-template-columns:minmax(0,1fr) 92px;gap:6px 16px}.list li p{grid-column:1/-1}.list .im{grid-row:1;grid-column:2;height:56px}.doc,.film,footer{grid-template-columns:minmax(0,1fr)}.film .vid{border-radius:28px}.film .vid{max-width:270px}.pair{grid-template-columns:1fr}.pair .ba{height:58vw}}
+.flat .story{height:auto}.flat .pin{position:relative;height:auto;padding:110px 0 60px;display:flex;flex-direction:column}.flat .pin .gl{position:relative;height:70vh;order:2}.flat .pin .st{order:3}.flat .pin .t{position:static;transform:none;opacity:1;visibility:visible;padding-block:20px}.flat .tag,.no-gl .gl{display:none}
+</style></head><body>
+<a class="skip" href="#cita">Ir a agendar</a><div class="bar-bg"></div>
+<header class="top"><a class="brand" href="#inicio"><img src="../assets/img/rengel.webp" alt=""><span><b>Clínica Rengel</b><span>Odontología</span></span></a>
+<nav aria-label="Principal"><a href="#tratamientos">Tratamientos</a><a href="#casos">Casos</a><a href="#doctor">El equipo</a><a href="#lugar">Ubicación</a></nav><a data-wa="Agendar"></a></header>
+<main>
+<section class="story" id="inicio"><div class="pin"><div class="gl"><canvas aria-label="Modelo 3D de un diente restaurado: raíz, perno y corona"></canvas></div>
+<span class="tag">Corona</span><span class="tag">Perno</span><span class="tag">Raíz</span>
+<div class="t h"><h1>Cada sonrisa merece una <b>segunda oportunidad</b></h1></div>
+<div class="t lead"><p>Odontología en la Clínica Rengel. Reconstruimos, reponemos y cuidamos tus dientes, en Santa Cruz de la Sierra.</p><a data-wa="Agendar por WhatsApp"></a></div>
+<div class="t st r"><h2>Primero, <b>salvar la raíz</b></h2><p>La endodoncia limpia el diente por dentro. Si la raíz se puede conservar, la pieza también.</p></div>
+<div class="t st l"><h2>Segundo, <b>el perno</b></h2><p>Un soporte hecho a la medida de tu diente devuelve la estructura que se había perdido.</p></div>
+<div class="t st r"><h2>Finalmente, <b>coronamos</b></h2><p>Una corona de cerámica protege todo. Se ve como un diente porque está hecha para parecer el tuyo.</p></div>
+</div></section>
+<section class="sec" id="tratamientos"><h2>Reparar, reponer, <b>embellecer</b></h2><ul class="list">
+<li><h3>Perno y corona</h3><p>Para dientes muy desgastados o rotos que todavía tienen una buena raíz.</p><div class="im"><img src="../assets/img/lab-corona.webp" alt="Corona sobre modelo de yeso" loading="lazy"></div></li>
+<li><h3>Carillas</h3><p>Láminas de cerámica que corrigen forma y color en los dientes que más se ven.</p><div class="im"><img src="../assets/img/lab-carillas.webp" alt="Dos carillas sobre modelo de yeso" loading="lazy"></div></li>
+<li><h3>Puentes</h3><p>Metal cerámica para recuperar una pieza ausente: estética y resistencia de la mano.</p><div class="im"><img src="../assets/img/lab-puente.webp" alt="Puente de cuatro piezas" loading="lazy"></div></li>
+<li><h3>Implantes y cirugía</h3><p>Implantología y cirugía bucal, incluida la extracción de terceros molares.</p><div class="im"><img src="../assets/img/lab-molar.webp" alt="Corona de cerámica de un molar" loading="lazy"></div></li>
+<li><h3>Estética dental</h3><p>Blanqueamiento y cerámica para recuperar un tono parejo y natural.</p><div class="im"><img src="../assets/img/lab-brillo.webp" alt="Dientes de cerámica con brillo natural" loading="lazy"></div></li></ul></section>
+<section class="sec case" id="casos"><div class="hd"><h2>Casos reales, <b>sin filtros</b></h2><p>Pacientes de la clínica. Desliza para ver el cambio.</p></div>
+<div data-ba="sonrisa|Rehabilitación de la sonrisa con carillas|1200|676"></div><div class="pair"><div data-ba="caso1|Coronas en dientes anteriores"></div><div data-ba="caso3|Puente de metal cerámica|900|900"></div></div></section>
+<section class="sec film"><div><h2>Mira cómo se <b>salva un diente</b></h2><p>El doctor filma su propio trabajo. Primero la endodoncia, después el perno. Así de cerca.</p></div><div data-video="salvar-un-diente|Video del procedimiento: endodoncia y perno|480|852"></div></section>
+<section class="sec doc" id="doctor"><img src="../assets/img/doctor-guante.webp" alt="El Dr. Daniel Campero sostiene un modelo transparente de un molar" width="1350" height="735" loading="lazy" style="aspect-ratio:1.1;object-fit:cover;object-position:44% 50%"><div><h2>Dr. Daniel <b>Campero</b></h2><p>Dedicado a la rehabilitación oral y la estética dental. Lo acompaña un equipo que incluye implantología, con el Dr. Orlando Ossa.</p><p>“Yo amo verte sonreír con plena confianza.”</p></div></section>
+<section class="sec book" id="cita"><h2 class="sr">Agendar una cita</h2><div id="bk"></div></section>
+</main>
+<footer id="lugar"><p class="big">Porque cada sonrisa merece una segunda oportunidad.</p><p>Calle Ballivián 763, primer anillo<br>Clínica Rengel, 2.º piso, consultorio 210<br>Santa Cruz de la Sierra</p><p><a data-map target="_blank" rel="noopener">Abrir en Google Maps</a><br>WhatsApp 766 16930</p><div data-video="como-llegar|Recorrido desde la calle hasta el consultorio|480|854"></div><p><a href="https://www.instagram.com/dr.danielcampero/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/DrDanielCamperoB/" target="_blank" rel="noopener">Facebook</a></p></footer>
+<script src="../vendor/gsap.min.js"></script><script src="../vendor/ScrollTrigger.min.js"></script><script src="../vendor/lenis.min.js"></script>
+<script type="module">
+import {shell,booking,motion,CLINIC,calm} from '../shared/core.js';
+document.querySelector('[data-map]').href=CLINIC.map;booking(document.querySelector('#bk'),{mode:'sentence'});shell();motion();
+const [{THREE,stage,geo,ceramic,metal,view},R,P,C]=await Promise.all([import('../shared/stage.js'),...['root','post','crown'].map(n=>import(`../assets/geo/${n}.js`))]);
+const st=stage(document.querySelector('canvas'),{fov:26,z:13,exposure:1.02,ambient:'#6d7074'});
+if(st){
+const rig=new THREE.Group(),tilt=new THREE.Group();rig.add(tilt);st.scene.add(rig);
+const root=new THREE.Mesh(geo(R.default),ceramic({color:'#e9dfcb',roughness:.42,clearcoat:.35})),post=new THREE.Mesh(geo(P.default),metal()),crown=new THREE.Mesh(geo(C.default),ceramic());tilt.add(root,post,crown);
+const S={root:-.9,post:.55,crown:1.9,x:0,y:0,s:1,ry:.5,rx:.16,rz:-.16};
+const small=()=>st.aspect<.95;
+const place=()=>{const v=view(st);root.position.y=S.root;post.position.y=S.post;crown.position.y=S.crown;rig.position.set(S.x*v.w,S.y*v.h,0);rig.scale.setScalar(S.s*(small()?Math.min(.86,v.w/4.2):1.02));};
+const tags=[...document.querySelectorAll('.tag')],anchor=[[crown,1.0,.6],[post,.66,.4],[root,.86,-.5]],q=new THREE.Vector3();
+st.frame=t=>{place();tilt.rotation.set(S.rx-st.eased.y*.12,S.ry+st.eased.x*.35+Math.sin(t*.5)*.07,S.rz);tilt.updateWorldMatrix(true,true);
+ tags.forEach((el,i)=>{const [m,x,y]=anchor[i];q.set(x,y,.0).applyMatrix4(m.matrixWorld);const wx=q.x+(small()?.55:1.0);q.x=wx;q.project(st.camera);el.style.transform=`translate(${(q.x*.5+.5)*st.w}px,${(-q.y*.5+.5)*st.h-11}px)`;});};
+if(calm){Object.assign(S,{root:0,post:0,crown:0});}else{
+ const mm=gsap.matchMedia(),steps=gsap.utils.toArray('.st');
+ mm.add({d:'(min-width:821px)',m:'(max-width:820px)'},c=>{const m=c.conditions.m;Object.assign(S,{root:-.9,post:.55,crown:1.9,x:m?-.13:.14,y:m?-.055:-.045,s:m?.5:.77,ry:.5,rx:.16,rz:-.2});
+  const tl=gsap.timeline({defaults:{ease:'power2.inOut',duration:1},scrollTrigger:{trigger:'.story',start:'top top',end:'bottom bottom',scrub:.9}});
+  const show=(i,at)=>{tl.to(steps[i],{autoAlpha:1,duration:.35},at);if(i<2)tl.to(steps[i],{autoAlpha:0,duration:.3},at+1.15);};
+  tl.to(['.h','.lead','.tag'],{autoAlpha:0,duration:.35},.15)
+   .to(S,{x:m?0:-.2,y:m?.24:.16,s:m?1.0:1.45,ry:-.5,rx:.5,rz:0,post:3.4,crown:6,root:-.4},.2);show(0,.95);
+  tl.to(S,{x:m?0:.2,y:m?.17:.02,ry:1.1,rx:.22,root:0,post:0,crown:5},2.3);show(1,2.75);
+  tl.to(S,{x:m?0:-.19,y:m?.14:-.05,s:m?.95:1.35,ry:3.75,rx:.34,crown:0},4.0);show(2,4.35);tl.to({},{duration:.7});
+  return()=>gsap.set(['.h','.lead','.tag',...steps],{clearProps:'all'});});
+}
+st.start();if(!calm)gsap.from(S,{crown:4.5,post:1.6,root:-3,ry:-1.2,duration:1.8,ease:'expo.out',onComplete:()=>ScrollTrigger.refresh()});
+}
+</script></body></html>

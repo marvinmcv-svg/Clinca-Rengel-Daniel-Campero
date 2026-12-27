@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>¿Dónde te duele?</title>
+<meta name="claude:search" content="Concept 5 of 6 for a dental clinic home page. A deep teal page with an interactive 3D mouth: the visitor taps the tooth that bothers them, says what they feel and gets a ready WhatsApp message, with treatments organised by problem.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../shared/core.css">
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
+<style>
+:root{color-scheme:dark;--bg:#04383f;--deep:#032a30;--ink:#eafaf8;--dim:#a9d3d2;--cor:#ff8a6b;--aq:#7fe3dc;
+--k-bg:#fff;--k-ink:#052f35;--k-soft:#3e6367;--k-line:#9fc3c4;--k-accent:#0a6d74;--k-chat:var(--cor);--k-chat-on:#2b0d04;--k-r:12px;--k-font:"Schibsted Grotesk",sans-serif}
+body{background:var(--bg);color:var(--ink);font:430 17px/1.55 "Schibsted Grotesk",sans-serif}
+h1,h2,h3{font-weight:760;letter-spacing:-.035em;line-height:1.03}h1{font-size:clamp(2.9rem,7vw,6rem)}h2{font-size:clamp(2.1rem,4.8vw,4.2rem)}
+.top{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px clamp(16px,3.4vw,52px)}.top nav{display:flex;gap:28px;font-weight:550}.top nav a{text-decoration:none;padding:12px 0}.top nav a:hover{text-decoration:underline;text-underline-offset:7px}
+.top .wa{min-height:46px;padding:8px 18px;font-size:15.5px;border-radius:12px}:focus-visible{outline-color:var(--aq)}
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:clip;background:radial-gradient(60% 75% at 66% 52%,#0b7078,transparent),var(--bg);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.hero .c{padding:96px 0 96px clamp(16px,3.4vw,52px);position:relative;z-index:2;align-self:center}.hero .c>p{margin:20px 0 26px;font-size:19px;max-width:27rem;color:#d4efed}
+.hero .gl{position:relative;min-height:0}.hero canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+.pick{background:#fff;color:#052f35;border-radius:20px;padding:22px;max-width:29rem;box-shadow:0 26px 60px -20px rgb(0 20 24/.7)}
+.pick h3{font-size:1.45rem;letter-spacing:-.02em}.pick label.s{display:block;font-size:15px;margin:2px 0 6px;color:#3e6367}.pick select{width:100%;min-height:48px;border:1.5px solid #9fc3c4;border-radius:12px;background:#fff;padding:0 12px;font-size:16px;color:#052f35}
+.pick .q{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.pick .q button{min-height:46px;padding:6px 14px;border-radius:12px;border:1.5px solid #9fc3c4;background:#fff;font-size:15.5px}.pick .q button:hover{border-color:#052f35}.pick .q button[aria-pressed=true]{background:#0a6d74;border-color:#0a6d74;color:#fff}
+.pick .a{font-size:15.5px;min-height:3.1em;margin-bottom:14px}.pick .wa{width:100%;border-radius:12px}.pick .wa[hidden]{display:none}
+.sec{padding:clamp(80px,10vw,160px) clamp(16px,3.4vw,52px)}
+.urg{background:var(--cor);color:#2b0d04;display:flex;flex-wrap:wrap;gap:14px 50px;align-items:center;justify-content:space-between;padding:26px clamp(16px,3.4vw,52px)}.urg p{max-width:46rem;font-size:18px;font-weight:550}.urg a{display:inline-flex;min-height:48px;align-items:center;font-weight:700}
+.map{background:#eef8f7;color:#052f35}.map h2{max-width:17ch}.map dl{margin-top:clamp(34px,5vw,70px)}.map dl>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) 150px;gap:10px 40px;align-items:center;padding:18px 0;border-top:1.5px solid #a5c9ca}.map dt{font-size:clamp(1.4rem,2.7vw,2.3rem);font-weight:720;letter-spacing:-.03em;line-height:1.12}.map dd b{display:block;font-size:19px}.map dd.i img{width:150px;height:96px;object-fit:cover;border-radius:14px}
+.film{display:grid;grid-template-columns:min(360px,34vw) minmax(0,1fr);gap:clamp(28px,7vw,120px);align-items:center}.film .vid{border-radius:24px;aspect-ratio:9/16}.film ol{margin-top:34px;display:grid;gap:22px;max-width:34rem}.film li{display:grid;gap:2px}.film li b{font-size:1.5rem;letter-spacing:-.02em}.film li span{color:#c8e6e4}
+.cs{padding-top:0}.cs .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:40px}.cs .ba{border-radius:20px;height:clamp(240px,30vw,460px)}.cs .g>.ba:first-child{grid-column:1/-1;height:clamp(230px,50vw,720px)}
+.dr{background:#0aa3a8;color:#02262b;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}.dr img{width:100%;height:100%;object-fit:cover;min-height:340px}.dr div{padding:clamp(40px,7vw,120px) clamp(16px,5vw,90px);align-self:center}.dr p{margin-top:20px;font-size:19px;font-weight:500;max-width:30rem}
+.book{background:#fff;color:#052f35;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(28px,6vw,110px)}
+footer{background:var(--deep);padding:60px clamp(16px,3.4vw,52px) 120px;display:flex;flex-wrap:wrap;gap:26px 90px;color:#c8e6e4}footer a{display:inline-block;padding:6px 0}
+@media(max-width:860px){.top nav{display:none}.hero{display:flex;flex-direction:column}.hero .c{display:contents}.hero h1{order:0;padding:104px 16px 0}.hero .c>p{order:1;margin:12px 16px 0;font-size:17px}.hero .gl{order:2;height:min(118vw,62svh);flex:none}.hero .pick{order:3;margin:0 16px 96px;max-width:none}
+.map dl>div{grid-template-columns:minmax(0,1fr) 92px}.map dt{grid-column:1/-1}.map dd.i img{width:92px;height:66px}.film,.dr,.book{grid-template-columns:minmax(0,1fr)}.film .vid{max-width:270px}.film>div:last-child{order:-1}}
+@media(min-width:561px) and (max-width:860px){.hero .gl{height:74vw}}
+</style></head><body><a class="skip" href="#cita">Ir a agendar</a>
+<header class="top"><a class="brand" href="#inicio"><img src="../assets/img/rengel.webp" alt=""><span><b>Clínica Rengel</b><span>Odontología</span></span></a><nav aria-label="Principal"><a href="#soluciones">Soluciones</a><a href="#casos">Casos</a><a href="#equipo">El equipo</a><a href="#lugar">Ubicación</a></nav><a data-wa="Agendar"></a></header>
+<main><section class="hero" id="inicio"><div class="c"><h1>¿Dónde te duele?</h1><p>Toca el diente que te molesta. Preparamos el mensaje y lo ve el equipo de odontología de la Clínica Rengel.</p>
+<div class="pick"><label class="s" for="tooth">Diente elegido</label><select id="tooth"></select><div class="q" role="group" aria-label="¿Qué sientes?"></div><p class="a" aria-live="polite">Gira la boca arrastrando. Si no sabes cuál es, elige el más cercano.</p><a class="wa" target="_blank" rel="noopener" hidden></a></div></div>
+<div class="gl"><canvas role="img" aria-label="Boca en 3D con 28 dientes. También puedes elegir el diente en la lista."></canvas></div></section>
+<section class="urg"><p>¿Hinchazón con fiebre, golpe fuerte, o te cuesta respirar o tragar? No esperes una cita: ve a emergencias ahora.</p><a data-map target="_blank" rel="noopener">Ver Clínica Rengel en el mapa</a></section>
+<section class="sec map" id="soluciones"><h2>Lo que te pasa y cómo se resuelve</h2><dl></dl></section>
+<section class="sec film"><div data-video="salvar-un-diente|Video del procedimiento: endodoncia y perno|480|852"></div><div><h2>Un diente dañado se puede salvar</h2><ol><li><b>Primero, endodoncia</b><span>Se limpia el diente por dentro.</span></li><li><b>Segundo, perno</b><span>Se devuelve el soporte que se perdió.</span></li><li><b>Finalmente, coronamos</b><span>La cerámica lo protege y lo deja como nuevo.</span></li></ol></div></section>
+<section class="sec cs" id="casos"><h2>Bocas que ya pasaron por aquí</h2><div class="g"><div data-ba="sonrisa|Rehabilitación de la sonrisa con carillas|1200|676"></div><div data-ba="caso1|Coronas en dientes anteriores"></div><div data-ba="caso3|Puente de metal cerámica|900|900"></div></div></section>
+<section class="dr" id="equipo"><img src="../assets/img/doctor-modelo.webp" alt="El Dr. Daniel Campero estudia un modelo de dientes" width="810" height="730" loading="lazy"><div><h2>Primero entender, después tratar</h2><p>El Dr. Daniel Campero se dedica a la rehabilitación oral y la estética dental. Lo acompaña un equipo que incluye implantología, con el Dr. Orlando Ossa.</p><p>“Cada paciente tiene un diagnóstico distinto, por ello cada uno recibe su tratamiento adecuado.”</p></div></section>
+<section class="sec book" id="cita"><div><h2>Pide tu revisión</h2></div><div id="bk"></div></section></main>
+<footer id="lugar"><p>Calle Ballivián 763, primer anillo<br>Clínica Rengel, 2.º piso, consultorio 210<br>Santa Cruz de la Sierra</p><p><a data-map target="_blank" rel="noopener">Abrir en Google Maps</a><br>WhatsApp 766 16930</p><p><a href="https://www.instagram.com/dr.danielcampero/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/DrDanielCamperoB/" target="_blank" rel="noopener">Facebook</a></p></footer>
+<script src="../vendor/gsap.min.js"></script><script src="../vendor/ScrollTrigger.min.js"></script><script src="../vendor/lenis.min.js"></script>
+<script type="module">
+import {shell,booking,motion,CLINIC,calm,waLink,ICON} from '../shared/core.js';
+document.querySelectorAll('[data-map]').forEach(a=>a.href=CLINIC.map);const bk=booking(document.querySelector('#bk'));shell();motion();
+const M=[['Me duele con frío o calor','Endodoncia o restauración','Según qué tan profundo esté el daño.','v-salvar-un-diente'],['Se me rompió','Perno y corona','Soporte y protección para conservar la raíz.','lab-corona'],['Me falta un diente','Puente o implante','Dos formas de recuperar la pieza.','lab-puente2'],['Me sangran las encías','Periodoncia','Tratamiento de lo que sostiene al diente.','lab-brillo'],['Me duele la muela del juicio','Cirugía bucal','Extracción de terceros molares.','lab-arcada'],['No me gusta cómo se ven','Carillas o blanqueamiento','Con diseño digital de sonrisa para planificar.','lab-carillas']];
+document.querySelector('.map dl').innerHTML=M.map(m=>`<div><dt>${m[0]}</dt><dd><b>${m[1]}</b>${m[2]}</dd><dd class="i"><img src="../assets/img/${m[3]}.webp" alt="" loading="lazy"></dd></div>`).join('');
+const N=['Incisivo central','Incisivo lateral','Canino','Primer premolar','Segundo premolar','Primera muela','Segunda muela'],Q={1:'superior derecho',2:'superior izquierdo',3:'inferior izquierdo',4:'inferior derecho'};
+const nm=f=>{const q=+f[0],i=+f[1]-1;let s=Q[q];if(i>4)s=s.replace('derecho','derecha').replace('izquierdo','izquierda');return `${N[i]} ${s}`;};
+const sel=document.querySelector('#tooth');sel.innerHTML='<option value="">Toca un diente o elige aquí</option>'+[1,2,3,4].map(q=>`<optgroup label="${q<3?'Arriba':'Abajo'}, lado ${q===1||q===4?'derecho':'izquierdo'}">${N.map((_,i)=>`<option value="${q}${i+1}">${nm(`${q}${i+1}`)}</option>`).join('')}</optgroup>`).join('');
+const F=[['Duele con frío o calor','puede pasar por varias razones, desde sensibilidad hasta un daño profundo. Conviene revisarlo pronto.'],['Duele al morder','mejor no mastiques de ese lado hasta que lo revisen.'],['Se rompió','guarda el pedazo si lo tienes. Muchas veces la raíz se puede conservar.'],['Falta','se puede reemplazar. En la evaluación se ve si va mejor un puente o un implante.']];
+const q=document.querySelector('.q'),an=document.querySelector('.a'),wa=document.querySelector('.pick .wa');wa.innerHTML=ICON.wa+'<span>Enviar por WhatsApp</span>';q.innerHTML=F.map(f=>`<button type="button" aria-pressed="false">${f[0]}</button>`).join('');
+const s={t:'',f:-1};let hi=()=>{};
+const upd=()=>{hi(s.t);sel.value=s.t;[...q.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===s.f));const T=s.t&&nm(s.t);
+ an.textContent=!T&&s.f<0?'Gira la boca arrastrando. Si no sabes cuál es, elige el más cercano.':!T?'Ahora toca el diente en la boca o elígelo en la lista.':s.f<0?`${T}. ¿Qué sientes?`:`${T}: ${F[s.f][1]}`;
+ const ok=T&&s.f>=0;wa.hidden=!ok;if(ok){const d=F[s.f][0].toLowerCase();wa.href=waLink(`Hola, quisiera una revisión en la Clínica Rengel.\nDiente: ${T.toLowerCase()} (${s.t}).\nQué pasa: ${d}.\n¿Cuándo tienen disponibilidad?`);bk.set({t:'dolor',extra:`${T.toLowerCase()}, ${d}`});}};
+sel.onchange=()=>{s.t=sel.value;upd()};[...q.children].forEach((b,i)=>b.onclick=()=>{s.f=i;upd()});
+const names=['incisor','lateral','canine','premolar','molarcrown'];
+const [{THREE,stage,geo,ceramic,view,arch},...G]=await Promise.all([import('../shared/stage.js'),...names.map(n=>import(`../assets/geo/${n}.js`))]);
+const cv=document.querySelector('canvas'),st=stage(cv,{fov:24,z:17,ambient:'#2c6a70',exposure:1.08});
+if(st){const g=Object.fromEntries(names.map((n,i)=>[n,geo(G[i].default)])),world=new THREE.Group();st.scene.add(world);const teeth=[];
+const gum=new THREE.MeshPhysicalMaterial({color:'#e8786f',roughness:.42,clearcoat:.7,clearcoatRoughness:.25,envMapIntensity:.55});
+const jaws=[0,1].map(up=>{const j=new THREE.Group(),flip=new THREE.Group();flip.rotation.z=up?Math.PI:0;j.add(flip);world.add(j);const A=arch(!up);
+ const L=A.filter(a=>a.side<0).sort((a,b)=>b.i-a.i),Rr=A.filter(a=>a.side>0).sort((a,b)=>a.i-b.i),pts=[...L,...Rr].map(a=>new THREE.Vector3(a.x,-.22,a.z));
+ const tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),90,.36,18),gum);tube.scale.y=.8;flip.add(tube);for(const p of [pts[0],pts[pts.length-1]]){const c=new THREE.Mesh(new THREE.SphereGeometry(.36,24,18),gum);c.position.copy(p);c.position.y*=.8;c.scale.y=.8;flip.add(c);}
+ A.forEach(a=>{const m=new THREE.Mesh(g[a.type],ceramic({color:'#fbf6ea',envMapIntensity:.78})),h=new THREE.Group();h.position.set(a.x,-.02,a.z);h.rotation.y=a.ry;m.scale.setScalar(a.s);h.add(m);flip.add(h);
+  const right=up?a.x<0:a.x>0;const viewerRight=up?!(a.x>0):a.x>0;h.userData={fdi:`${up?(viewerRight?2:1):(viewerRight?3:4)}${a.i+1}`,s:a.s,k:1,i:a.i,m};m.userData.h=h;teeth.push(h);});
+ return j;});
+let cur='',hov='';const base=new THREE.Color('#fbf6ea'),on=new THREE.Color('#ff6a45'),hv=new THREE.Color('#9ff0ea'),spin={y:0,x:0,ty:0,tx:0};hi=t=>{cur=t};
+st.onsize=()=>{const v=view(st);world.scale.setScalar(Math.min(v.w/5.3,v.h/(innerWidth>860?8.3:7.2)));world.position.y=innerWidth>860?-.25:0;};
+const open=calm?{v:1}:{v:0};
+st.frame=t=>{spin.y+=(spin.ty-spin.y)*.09;spin.x+=(spin.tx-spin.x)*.09;world.rotation.set(spin.x-st.eased.y*.07,spin.y+st.eased.x*.16+(cur?0:Math.sin(t*.5)*.07),0);
+ const o=open.v;jaws[0].rotation.x=.12+o*.86;jaws[0].position.set(0,-.55-o*2.55,0);jaws[1].rotation.x=-.12-o*.86;jaws[1].position.set(0,.55+o*2.55,0);
+ teeth.forEach(h=>{const u=h.userData,sel=u.fdi===cur,hh=u.fdi===hov;u.k+=((sel?1.17:hh?1.08:1)-u.k)*.16;u.m.scale.setScalar(u.s*u.k);u.m.material.color.lerp(sel?on:hh?hv:base,.16);});};
+const ray=new THREE.Raycaster(),p=new THREE.Vector2(),hit=e=>{const r=cv.getBoundingClientRect();p.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(p,st.camera);const x=ray.intersectObjects(teeth.map(h=>h.userData.m),false)[0];return x?x.object.userData.h.userData.fdi:'';};
+let dn=null;cv.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY,ty:spin.ty,tx:spin.tx,mv:0}});addEventListener('pointerup',e=>{if(dn&&dn.mv<8&&e.target===cv){const f=hit(e);if(f){s.t=f;upd();}}dn=null;});
+let rq=0;addEventListener('pointermove',e=>{if(dn){dn.mv=Math.max(dn.mv,Math.hypot(e.clientX-dn.x,e.clientY-dn.y));spin.ty=Math.max(-.9,Math.min(.9,dn.ty+(e.clientX-dn.x)*.006));if(e.pointerType==='mouse')spin.tx=Math.max(-.5,Math.min(.5,dn.tx+(e.clientY-dn.y)*.004));}else if(e.pointerType==='mouse'&&e.target===cv&&!rq)rq=requestAnimationFrame(()=>{rq=0;hov=hit(e)});else if(e.target!==cv)hov='';},{passive:true});
+st.start();if(!calm)gsap.to(open,{v:1,duration:2,delay:.25,ease:'expo.inOut'});upd();}
+</script></body></html>
