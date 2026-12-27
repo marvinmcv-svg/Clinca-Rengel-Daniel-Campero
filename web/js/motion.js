@@ -1,6 +1,6 @@
 // Scroll choreography. Every page works without it: nothing here hides content unless the animation that reveals it is running.
 import { calm } from './site.js';
-gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin); ScrollTrigger.config({ ignoreMobileResize: true });
+gsap.registerPlugin(ScrollTrigger, SplitText); ScrollTrigger.config({ ignoreMobileResize: true });
 const $$ = (q, r = document) => [...r.querySelectorAll(q)], fine = matchMedia('(pointer:fine)').matches;
 export let lenis = null;
 if (!calm) { lenis = new Lenis({ lerp: .11, wheelMultiplier: 1 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }

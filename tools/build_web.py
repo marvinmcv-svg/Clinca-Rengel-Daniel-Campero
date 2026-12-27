@@ -71,7 +71,7 @@ def page(path, title, desc, body, script=None, now=None, extra=()):
 <footer><p class="big">{T('Porque cada sonrisa merece una segunda oportunidad.', 'Because every smile deserves a second chance.')}</p><div class="cols"><p>{T('Calle Ballivián 763, entre el primer anillo y la calle Oruro', 'Calle Ballivián 763, between the first ring road and Calle Oruro')}<br>Clínica Rengel, {T('2.º piso, consultorio 210', '2nd floor, office 210')}<br>Santa Cruz de la Sierra</p>
 <ul><li><a href="{MAP}" target="_blank" rel="noopener">{T('Abrir en Google Maps', 'Open in Google Maps')}</a></li><li><a href="https://wa.me/{WA_NUM}" target="_blank" rel="noopener">WhatsApp 766 16930</a></li><li><a href="https://www.instagram.com/dr.danielcampero/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/DrDanielCamperoB/" target="_blank" rel="noopener">Facebook</a></li></ul>
 <ul>{''.join(f'<li><a href="~{u}">{t}</a></li>' for u, t in nav_items())}</ul></div></footer>
-<script src="@js/vendor/gsap.min.js"></script><script src="@js/vendor/ScrollTrigger.min.js"></script><script src="@js/vendor/SplitText.min.js"></script><script src="@js/vendor/DrawSVGPlugin.min.js"></script><script src="@js/vendor/lenis.min.js"></script>
+<script src="@js/vendor/gsap.min.js"></script><script src="@js/vendor/ScrollTrigger.min.js"></script><script src="@js/vendor/SplitText.min.js"></script><script src="@js/vendor/lenis.min.js"></script>
 <script type="module" src="@js/motion.js"></script>{f'<script type="module" src="@js/{script}"></script>' if script else ''}
 </body></html>
 '''
