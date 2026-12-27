@@ -38,7 +38,7 @@ films/web.sh carpeta-con-mp4 web/video/films
 
 ## Publicar en Cloudflare
 
-`wrangler.jsonc` ya apunta a `web/`.
+`wrangler.jsonc` ya apunta a `web/`. `worker.js` solo sirve los videos por partes, como los pide el iPhone.
 
 ```bash
 npx wrangler deploy
