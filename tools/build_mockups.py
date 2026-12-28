@@ -26,5 +26,14 @@ for f in M.glob('p/*.html'):
 <script src="../vendor/gsap.min.js"></script><script src="../vendor/ScrollTrigger.min.js"></script><script src="../vendor/SplitText.min.js"></script><script src="../vendor/lenis.min.js"></script><script type="module">{script}</body></html>'''
     (D / f.stem).mkdir(); (D / f.stem / 'index.html').write_text(html)
 if (M / 'index.html').exists(): shutil.copy(M / 'index.html', D)
+# Ten improved parts of the live site: mockups/partes/p/<slug>.html (first line is the title), tied together by the board in mockups/partes/index.html.
+Q = D / 'partes'; Q.mkdir(); shutil.copy(R / 'web/fonts/albert-sans.woff2', D / 'fonts'); shutil.copy(M / 'partes/index.html', Q); shutil.copytree(M / 'partes/shots', Q / 'shots')
+for f in (M / 'partes/p').glob('*.html'):
+    title, body = f.read_text().split('\n', 1); style, rest = body.split('</style>', 1); style = style.split('<style>', 1)[1]; markup, script = rest.split('<script type="module">', 1)
+    (Q / f.stem).mkdir(); (Q / f.stem / 'index.html').write_text(f'''<!DOCTYPE html>
+<html lang="es" data-s="{f.stem}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{title} | Clínica Rengel</title><meta name="robots" content="noindex"><link rel="icon" href="../../img/rengel.webp">
+<style>@font-face{{font-family:albert;src:url(../../fonts/albert-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}}</style><link rel="stylesheet" href="../../shared/core.css"><link rel="stylesheet" href="../../shared/parte.css"><style>{style}</style>
+<script type="importmap">{{"imports":{{"three":"../../vendor/three.module.min.js"}}}}</script></head><body>{markup}
+<script src="../../vendor/gsap.min.js"></script><script type="module">{script}<script type="module" src="../../shared/parte.js"></script></body></html>''')
 (D / '_headers').write_text('/*\n  X-Robots-Tag: noindex\n  X-Content-Type-Options: nosniff\n')
 print('built', len(list(D.glob('[0-9]*'))), 'designs')

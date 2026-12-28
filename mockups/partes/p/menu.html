@@ -1,0 +1,26 @@
+El menú
+<style>
+body{background:#d9dad6}.bg{position:fixed;inset:0}.bg img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.hd{position:fixed;z-index:20;left:14px;right:14px;top:14px;display:flex;align-items:center;gap:14px;padding:9px 10px 9px 14px;border-radius:99px;background:#fff;transition:background .5s,color .5s}.hd b{line-height:1.15;font-weight:700}.hd img{width:42px;border-radius:50%;background:#fff}.hd .btn{margin-left:auto;min-height:46px;padding:8px 20px;font-size:16px}.open .hd{background:transparent;color:#fff}.open .hd .btn{background:#fff;color:var(--ink)}
+.tg{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 18px;border:0;border-radius:99px;background:var(--bone);color:var(--ink);font-weight:650}.tg i{position:relative;width:20px;height:12px}.tg i::before,.tg i::after{content:"";position:absolute;left:0;right:0;height:2px;background:currentColor;transition:transform .5s var(--ease),top .5s var(--ease)}.tg i::before{top:1px}.tg i::after{top:9px}.open .tg i::before{top:5px;transform:rotate(45deg)}.open .tg i::after{top:5px;transform:rotate(-45deg)}
+.mn{position:fixed;inset:0;z-index:10;background:var(--blue);color:#fff;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .8s var(--ease),visibility 0s .8s}.open .mn{clip-path:inset(0);visibility:visible;transition:clip-path .9s var(--ease)}
+.pics{position:absolute;inset:0 0 0 46%}.pics>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 100%);transition:clip-path .75s var(--ease),transform 1.3s var(--ease);transform:scale(1.12)}.pics>.on{clip-path:inset(0);transform:none;z-index:2}.pics>.was{clip-path:inset(0);z-index:1}
+.ls{position:absolute;left:0;width:46%;top:92px;bottom:calc(var(--bar) + 8px);padding:0 var(--pad);display:flex;flex-direction:column;justify-content:space-between}.ls ul{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.4vh}.ls ul a{display:block;padding:.6vh 0;font-size:min(5.1vw,10.6vh);font-weight:300;letter-spacing:-.045em;line-height:1.02;text-decoration:none;transition:font-weight .35s,transform .5s var(--ease),opacity .3s}.ls ul:has(a:hover) a:not(:hover),.ls ul:has(a:focus-visible) a:not(:focus-visible){opacity:.62}.ls ul a.on{font-weight:700;transform:translateX(12px)}.ls :focus-visible{outline-color:#fff}
+.ls p{display:flex;flex-wrap:wrap;gap:4px 28px}.ls p a{min-height:44px;display:inline-flex;align-items:center;font-weight:560}
+@media(max-width:820px){.hd b span{display:none}.hd .btn{display:none}.tg{margin-left:auto}.pics{display:none}.ls{width:100%;top:84px}.ls ul{gap:8px;justify-content:stretch}.ls li{flex:1;display:flex}.ls ul a{position:relative;flex:1;display:flex;align-items:end;padding:12px 16px;border-radius:18px;overflow:hidden;font-size:2.1rem;font-weight:650;isolation:isolate;opacity:1!important}.ls ul a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(8 24 60/.86),rgb(8 24 60/.12) 78%),var(--i) 50% 28%/cover}.ls ul a.on{transform:none}.ls p{padding-top:8px;gap:0 22px}}
+</style>
+<div class="bg" aria-hidden="true"><picture><source media="(max-width:820px)" srcset="../shots/home-m.webp"><img src="../shots/home.webp" alt=""></picture></div>
+<header class="hd"><img src="../../img/rengel.webp" alt="" width="213" height="213"><b>Clínica<br>Rengel</b><a class="btn" href="../cita/">Agendar</a><button class="tg" aria-expanded="false" aria-controls="mn"><i></i><span>Menú</span></button></header>
+<main class="mn" id="mn"><h1 class="sr">Menú</h1><div class="pics" aria-hidden="true"></div><div class="ls"><ul></ul><p><a data-wa>WhatsApp 766 16930</a><a data-map>Ballivián 763, consultorio 210</a></p></div></main>
+<script type="module">
+import {CLINIC,waLink,calm} from '../../shared/core.js';
+const M=[['Tratamientos','tratamientos','films/rehabilitacion.mp4','films/rehabilitacion.webp'],['Casos','caso','img/lab-molar.webp'],['Equipo','doctores','img/doctor.webp'],['Primera visita','primera-visita','img/daniel-paciente.webp'],['Contacto','cita','img/ruta-puerta.webp']];
+const $=q=>document.querySelector(q),pics=$('.pics'),ul=$('.ls ul'),tg=$('.tg');
+ul.innerHTML=M.map(m=>`<li><a href="../${m[1]}/" style="--i:url(../../${m[3]||m[2]})">${m[0]}</a></li>`).join('');
+pics.innerHTML=M.map(m=>m[3]?`<video src="../../${m[2]}" poster="../../${m[3]}" muted loop playsinline></video>`:`<img src="../../${m[2]}" alt="">`).join('');
+$('.ls [data-wa]').href=waLink('Hola, quisiera agendar una consulta.');$('.ls [data-map]').href=CLINIC.map;
+const L=[...ul.querySelectorAll('a')],I=[...pics.children];let cur=-1;const go=i=>{if(i===cur)return;I.forEach((e,k)=>{e.classList.toggle('was',k===cur);e.classList.toggle('on',k===i)});L.forEach((e,k)=>e.classList.toggle('on',k===i));cur=i;const v=I[0];!calm&&i===0?v.play().catch(()=>{}):v.pause();};
+L.forEach((a,i)=>{a.onpointerenter=()=>go(i);a.onfocus=()=>go(i)});go(2);
+const set=o=>{document.body.classList.toggle('open',o);tg.setAttribute('aria-expanded',o);tg.lastChild.textContent=o?'Cerrar':'Menú';};tg.onclick=()=>set(!document.body.classList.contains('open'));addEventListener('keydown',e=>e.key==='Escape'&&(set(false),tg.focus()));
+setTimeout(()=>set(true),calm?0:700);
+</script>

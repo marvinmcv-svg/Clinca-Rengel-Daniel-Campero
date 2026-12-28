@@ -4,6 +4,7 @@
 - `films/`: los videos animados de la marca y de los servicios, hechos en código, con su música.
 - `site/`: los seis conceptos de la primera ronda. El sitio nace del concepto 1.
 - `mockups/`: diez portadas nuevas y su galería, publicadas aparte en https://clinica-rengel-mockups.marvinmcv.workers.dev. Se arman con `python3 tools/build_mockups.py` y se publican con `npx wrangler deploy` desde `mockups/`.
+- `mockups/partes/`: diez partes del sitio rediseñadas y un tablero que las une, publicadas en https://clinica-rengel-mockups.marvinmcv.workers.dev/partes/. Se arman y publican junto con las portadas. Las imágenes del tablero salen de `tools/shots.py`.
 
 ## Ver y editar
 

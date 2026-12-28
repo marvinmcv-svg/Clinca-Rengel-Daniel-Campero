@@ -1,0 +1,19 @@
+Un caso, foto por foto
+<style>
+body{background:#0c0e11;color:#fff}.run{height:620svh}.sk{position:sticky;top:0;height:100svh;min-height:580px;padding:clamp(22px,4vh,44px) var(--pad) calc(var(--bar) + 6px);display:grid;grid-template:minmax(0,1fr) auto/minmax(0,5fr) minmax(0,7fr);gap:20px clamp(24px,5vw,80px)}
+.tx{display:flex;flex-direction:column;justify-content:space-between;min-height:0}.tx h1{font-size:clamp(2rem,3.4vw,3.2rem)}.cp{position:relative;flex:1}.cp p{position:absolute;left:0;right:0;bottom:0;font-size:clamp(2.2rem,4.8vw,4.8rem);line-height:1.02;letter-spacing:-.04em;font-weight:650;opacity:0;transform:translateY(28px);transition:opacity .35s,transform .6s var(--ease);text-wrap:balance}.cp .on{opacity:1;transform:none;transition-delay:.12s}
+.ph{position:relative;min-height:0;border-radius:28px;overflow:hidden;background:#000}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.09);transition:opacity .45s,transform 1.4s var(--ease)}.ph img.on{opacity:1;transform:none}
+.fs{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;position:relative}.fs button{height:clamp(54px,9.5vh,92px);padding:0;border:0;border-radius:12px;overflow:hidden;background:#222;opacity:.42;transition:opacity .3s}.fs button[aria-current=true]{opacity:1}.fs img{width:100%;height:100%;object-fit:cover}.fs button:focus-visible{outline-color:#fff;opacity:1}.fs i{position:absolute;left:0;right:0;top:-10px;height:3px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--k,0));border-radius:9px}
+@media(max-width:820px){.sk{grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);gap:16px}.tx{display:contents}.tx h1{grid-row:1;font-size:1.75rem}.cp{grid-row:3;min-height:5.6rem}.cp p{font-size:1.75rem;bottom:auto;top:0}.ph{grid-row:2}.fs{grid-row:4;gap:4px}.fs button{height:46px;border-radius:8px}}
+</style>
+<main class="run"><section class="sk"><div class="tx"><h1>Cambio de perno <b>y corona</b></h1><div class="cp" aria-live="polite"></div></div><div class="ph"></div><div class="fs"></div></section></main>
+<script type="module">
+import {calm} from '../../shared/core.js';
+const C=['La corona antigua, más gris que las vecinas','Desde arriba se ve el desgaste','El perno nuevo, ya en la raíz','El perno, visto desde arriba','La corona sobre el modelo','Se revisa el contacto con los vecinos','Cementada','El resultado, desde arriba'],$=q=>document.querySelector(q);
+$('.cp').innerHTML=C.map(c=>`<p>${c}</p>`).join('');$('.ph').innerHTML=C.map((c,i)=>`<img src="../../img/perno-${i+1}.webp" alt="${c}">`).join('');$('.fs').innerHTML='<i></i>'+C.map((c,i)=>`<button type="button" aria-label="Foto ${i+1} de 8: ${c}"><img src="../../img/perno-${i+1}-s.webp" alt=""></button>`).join('');
+const run=$('.run'),P=[...$('.cp').children],I=[...$('.ph').children],B=[...document.querySelectorAll('.fs button')];let cur=-1;
+const show=i=>{if(i===cur)return;cur=i;[P,I].forEach(a=>a.forEach((e,k)=>{e.classList.toggle('on',k===i);e.setAttribute('aria-hidden',k!==i)}));B.forEach((e,k)=>e.setAttribute('aria-current',k===i));};
+const draw=()=>{const k=Math.min(1,Math.max(0,scrollY/(run.offsetHeight-innerHeight)));$('.fs').style.setProperty('--k',k);show(Math.min(7,Math.floor(k*8)));};addEventListener('scroll',draw,{passive:true});draw();
+B.forEach((b,i)=>b.onclick=()=>scrollTo({top:(i+.5)/8*(run.offsetHeight-innerHeight),behavior:calm?'auto':'smooth'}));
+addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();B[Math.min(7,Math.max(0,cur+d))].click()}});
+</script>

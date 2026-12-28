@@ -1,0 +1,16 @@
+// The ten parts: slug, name ES/EN, what is weak today ES/EN, what changes ES/EN, board position.
+export const PARTS = [
+  ['menu', 'El menú', 'The menu', 'Hoy son palabras pequeñas en una barra.', 'Today it is small words in a bar.', 'El menú se abre a pantalla completa y muestra adónde lleva cada enlace.', 'It opens full screen and shows where each link takes you.', 0, 120],
+  ['tratamientos', 'Los tratamientos', 'Treatments', 'Hoy es una lista con fotos muy chicas.', 'Today it is a list with tiny photos.', 'Cada tratamiento es una puerta que se abre, con su película y cuándo conviene.', 'Each treatment is a door that opens, with its film and when it suits you.', 760, 0],
+  ['antes-y-despues', 'El antes y el después', 'Before and after', 'Hoy el resultado se ve por mitades.', 'Today you only ever see half of the result.', 'Mantén presionado y el resultado crece desde tu dedo, completo.', 'Press and hold, and the full result grows from your finger.', 1520, 150],
+  ['caso', 'Un caso, foto por foto', 'A case, photo by photo', 'Hoy son ocho fotos sueltas que pasan de largo.', 'Today eight loose photos slide past.', 'Una sola foto grande que avanza como una película mientras bajas.', 'One large photo that advances like a film as you scroll.', 2280, 30],
+  ['implante', 'Cómo se pone un implante', 'How an implant works', 'Hoy son cuatro párrafos cortos.', 'Today it is four short paragraphs.', 'Lo ves pasar en 3D: el hueso, el tornillo, el pilar y la corona.', 'You watch it happen in 3D: bone, screw, abutment and crown.', 2400, 640],
+  ['doctores', 'Los doctores', 'The doctors', 'Hoy el Dr. Ossa casi no aparece.', 'Today Dr. Ossa barely appears.', 'Los dos al mismo nivel. Dices qué necesitas y se adelanta quien te atiende.', 'Both on equal footing. Say what you need and the right one steps forward.', 1640, 760],
+  ['primera-visita', 'La primera visita', 'The first visit', 'Hoy son columnas de texto gris.', 'Today it is columns of grey text.', 'Cinco tarjetas que pasas con la mano, con las caras de quienes te reciben.', 'Five cards you flick through, with the faces that will greet you.', 880, 610],
+  ['dolor', '¿Te duele hoy?', 'In pain today?', 'Hoy está escondido en una pregunta frecuente.', 'Today it is buried in a FAQ.', 'Tres toques: descarta una emergencia, mide el dolor y deja listo el mensaje.', 'Three taps: rules out an emergency, rates the pain, writes the message.', 120, 730],
+  ['cita', 'Pedir la cita', 'Booking', 'Hoy es una frase con espacios para llenar.', 'Today it is a sentence with blanks.', 'Tocas un turno en la semana y ves escribirse tu mensaje de WhatsApp.', 'Tap a slot in the week and watch your WhatsApp message write itself.', 500, 1240],
+  ['pie', 'El pie de página', 'The footer', 'Hoy es texto pequeño y mucho espacio vacío.', 'Today it is small text and empty space.', 'El número en gigante, el camino hasta la puerta y una sonrisa que se mueve.', 'The number in giant type, the way to the door and a smile that moves.', 1260, 1370],
+];
+let l = 'en'; try { l = localStorage.getItem('rengel-gallery') || 'en'; } catch {}
+export const lang = () => l;
+export const setLang = v => { l = v; try { localStorage.setItem('rengel-gallery', v); } catch {} };
