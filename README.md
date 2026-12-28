@@ -1,7 +1,7 @@
 # Clínica Rengel, odontología
 
 - `web/`: el sitio completo en español, y en inglés dentro de `web/en/`: inicio, 10 tratamientos, 7 casos, equipo, primera visita y contacto.
-- `films/`: los videos animados de la marca y de los servicios, hechos en código, con su música.
+- `films/`: los videos animados de la marca y de los servicios, hechos en código, con su música. `films/v2/` es la tanda actual y `films/antes/` la primera.
 - `site/`: los seis conceptos de la primera ronda. El sitio nace del concepto 1.
 - `mockups/`: diez portadas nuevas y su galería, publicadas aparte en https://clinica-rengel-mockups.marvinmcv.workers.dev. Se arman con `python3 tools/build_mockups.py` y se publican con `npx wrangler deploy` desde `mockups/`.
 - `mockups/partes/`: diez partes del sitio rediseñadas y un tablero que las une. Se arman junto con las portadas, y quedan en `/partes/` la próxima vez que se publique `mockups/` en Cloudflare. Las imágenes del tablero salen de `tools/shots.py`.
@@ -26,16 +26,34 @@ python3 tools/build_web.py
 
 ## Videos
 
-Se ven en el navegador abriendo `films/` desde un servidor local: `films/?f=marca`, `&v=1` para vertical, `films/?f=servicios&s=implantes`, y `&l=en` para inglés. Para exportar uno (necesita Node con Playwright, ffmpeg y Python con numpy y scipy):
+La tanda que usa el sitio está en `films/v2/` y su guion en `films/v2/MOTION.md`. Primero se dibuja el 3D de cada cuadro y después se pone el texto encima, así que cambiar un texto no obliga a repetir el 3D. Necesita Node con Playwright, ffmpeg y Python con numpy y scipy (y scikit-image solo para volver a esculpir las piezas con `sculpt.py`).
+
+Todos los videos animados, en los dos idiomas (tarda unas dos horas; si se corta, se retoma donde quedó):
 
 ```bash
-node films/render.mjs "servicios&s=implantes" implantes.mp4
+films/v2/all.sh carpeta-de-trabajo
 ```
 
-Copias livianas y portadas para el sitio:
+Los dos videos grabados en el consultorio, recortados de nuevo a partir de los originales de `films/antes/`:
 
 ```bash
-films/web.sh carpeta-con-mp4 web/video/films
+node films/v2/clips.mjs films/antes carpeta-de-trabajo
+```
+
+```bash
+node films/v2/render.mjs film "clips&s=como-llegar" carpeta-de-trabajo como-llegar.mp4
+```
+
+Copias livianas y portadas para el sitio (una vez para español y otra para la carpeta `en`):
+
+```bash
+films/web.sh carpeta-de-trabajo/out web/video/films
+```
+
+La primera tanda se conserva en `films/antes/`, y su código en `films/marca.js` y `films/servicios.js`. El video que compara las dos tandas:
+
+```bash
+node films/v2/comparar.mjs carpeta-de-trabajo/out carpeta-temporal comparacion.mp4
 ```
 
 ## Publicar en Cloudflare

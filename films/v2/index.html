@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>films, second batch</title>
+<style>@font-face{font-family:"Albert Sans";src:url(/web/fonts/albert-sans.woff2) format("woff2");font-weight:100 900}body{margin:0;background:#222;font-family:"Albert Sans"}</style>
+<script type="importmap">{"imports":{"three":"/web/js/vendor/three.module.min.js"}}</script>
+<script type="module">
+// Two passes. "plate" renders the 3D of each frame once; "render" lays type over it in either language.
+import { player } from '../engine.js'; import { renderer, shot } from './studio.js';
+const Q = new URLSearchParams(location.search), FPS = 60;
+await Promise.all([300, 400, 500, 600, 700, 800].map(w => document.fonts.load(`${w} 40px "Albert Sans"`)));
+const PZ = Q.get('f') === 'marca' ? (Q.has('v') ? [900, 1600] : [1600, 900]) : [864, 1080], z = +(Q.get('z') || 1), R = renderer(PZ[0] * z, PZ[1] * z);
+const film = await (await import(`./${Q.get('f')}.js`)).default(Q.has('v')); window.film = film; const pf = { ...film, W: PZ[0] * z, H: PZ[1] * z, pose: film.pose }; let img = null; const pl = player({ ...film, draw: (g, t, W, H) => film.draw(g, t, W, H, img) }, FPS, .5);
+window.info = { W: film.W, H: film.H, dur: film.dur, cues: film.cues, music: film.music, key: film.key, plates: film.plates };
+const has = t => !film.empty?.(t), blob = c => new Promise(r => c.toBlob(r, 'image/webp', .95));
+window.plate = async (i, url, n) => { const t = i / FPS; if (!has(t)) return; const c = shot(pf, t, { n, fps: FPS }); await fetch(`${url}/${i}`, { method: 'POST', body: await blob(c) }); };
+window.render = async (a, b, url, dir) => { let s = 0; for (let i = a; i < b; i++) { img = has(i / FPS) ? await createImageBitmap(await (await fetch(`${dir}/${i}.webp`)).blob()) : null; const { px, n } = pl.frame(i, film.sub || 14); s += n; await fetch(url, { method: 'POST', body: px }); img?.close?.(); } return s; };
+window.still = async (t, n = 4) => { if (!film.pose) img = await createImageBitmap(await (await fetch(`/w/${Math.min(Math.round(t * FPS), Math.round(film.dur * FPS) - 1)}.webp`)).blob()); else if (has(t)) { const c = shot(pf, t, { n, fps: FPS }); img = await createImageBitmap(c); } else img = null; pl.one(t); return pl.cv.toDataURL('image/jpeg', .88); };
+window.ready = true;
+</script>

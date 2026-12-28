@@ -9,7 +9,6 @@ for a, b in [(M / 'shared', 'shared'), (M / 'fonts', 'fonts'), (R / 'web/js/vend
     shutil.copytree(a, D / b)
 (D / 'films').mkdir()
 for f in (R / 'web/video/films').glob('*.*'): shutil.copy(f, D / 'films')
-for n in ('salvar-un-diente', 'como-llegar'): shutil.copy(R / f'web/video/{n}.mp4', D / 'films'); shutil.copy(R / f'web/img/v-{n}.webp', D / f'films/{n}.webp')
 if (M / 'thumbs').exists(): shutil.copytree(M / 'thumbs', D / 'thumbs')
 FACE = lambda n: f'@font-face{{font-family:"{n}";src:url(../fonts/{n}.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}}'
 TOP = lambda links, cta: '<header class="top"><a class="brand" href="#inicio"><img src="../img/rengel.webp" alt=""><span><b>Clínica Rengel</b><span>Odontología</span></span></a><nav aria-label="Principal">' + ''.join(f'<a href="#{h}">{t}</a>' for h, t in links) + f'</nav><a class="cta" href="#cita">{cta}</a></header>'
